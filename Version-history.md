@@ -2,4 +2,4 @@ This library is based on the [PHP LTI Tool Provider classes](http://www.spvsoftw
 
 | Version | Date      | Description   |
 | ---     | ---       | ---           |
-| 3.1.0   | 3-Mar-19 | First updated release |
+| 3.1.0   | 13-Mar-19 | First updated release |
