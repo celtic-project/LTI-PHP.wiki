@@ -53,8 +53,8 @@ involves the following steps:
 (see ` Site administration | Users | Permissions | Define roles`)
 1. Add an external service (e.g. named `WebPA web service` with a short name of `webpa`)
 (see ` Site administration | Plugins | Web services`)
-  ** add functions to the service (see below)
-  ** add the WebPA user as an authorised user of the service
+  * add functions to the service (see below)
+  * add the WebPA user as an authorised user of the service
 1. Create an access token for the WebPA user (an IP restriction can also be added here if desired) (see ` Site administration | Plugins | Web services | Manage tokens`)
 
 The role assigned to the WebPA user must have the following capabilities:
