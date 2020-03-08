@@ -51,8 +51,7 @@ involves the following steps:
 1. Create a user (e.g. named `WebPA Service`) (see ` Site administration | Users | Accounts`)
 1. Create a role (e.g. named `WebPA` and assign it to the user (see below)
 (see ` Site administration | Users | Permissions | Define roles`)
-1. Add an external service (e.g. named `WebPA web service` with a short name of `webpa`)
-(see ` Site administration | Plugins | Web services`)
+1. Add an external service (e.g. named `WebPA web service` with a short name of `webpa`) (see ` Site administration | Plugins | Web services`)
   * add functions to the service (see below)
   * add the WebPA user as an authorised user of the service
 1. Create an access token for the WebPA user (an IP restriction can also be added here if desired) (see ` Site administration | Plugins | Web services | Manage tokens`)
