@@ -48,29 +48,30 @@ involves the following steps:
 
 1. Enable web services (see ` Site administration / Advanced features`)
 1. Enable the REST protocol (see ` Site administration / Plugins / Web services / Manage protocols`)
-1. Create a user (e.g. named `WebPA Service`) (see ` Site administration | Users | Accounts`)
-1. Create a role (e.g. named `WebPA` and assign it to the user (see below)
+1. Create a user (e.g. named `My LTI Tool Service`) (see ` Site administration | Users | Accounts`)
+1. Create a role (e.g. named `My LTI Tool` and assign it to the user (see below)
 (see ` Site administration | Users | Permissions | Define roles`)
-1. Add an external service (e.g. named `WebPA web service` with a short name of `webpa`) (see ` Site administration | Plugins | Web services`)
+1. Add an external service (e.g. named `My LTI Tool web service` with a short name of `myltitool`) (see ` Site administration | Plugins | Web services`)
    * add functions to the service (see below)
-   * add the WebPA user as an authorised user of the service
-1. Create an access token for the WebPA user (an IP restriction can also be added here if desired) (see ` Site administration | Plugins | Web services | Manage tokens`)
+   * add the `My LTI Tool` user as an authorised user of the service
+1. Create an access token for the `My LTI Tool` user (an IP restriction can also be added here if desired) (see `Site administration | Plugins | Web services | Manage tokens`)
 
-The role assigned to the WebPA user must have the following capabilities:
+The role assigned to the `My LTI Tool` user must have the following capabilities:
 
 * `moodle/course:enrolreview`
 * `moodle/course:managegroups`
 * `moodle/course:useremail`
 * `moodle/course:view`
+* `moodle/role:review`
 * `moodle/user:viewdetails`
 * `moodle/user:viewhiddendetails`
 * `webservice/rest:use`
 * `moodle/site:accessallgroups`
 * `moodle/site:viewfullnames`
 
-This will mean that the access token generated can access all courses in the Moodle instance.  If it is preferred to limit this, then do **not** assign the `moodle/course:view` capability to the WebPA user, but enrol them in each course for which you wish to give WebPA access.
+This will mean that the access token generated can access all courses in the Moodle instance.  If it is preferred to limit this, then do **not** assign the `moodle/course:view` capability to the WebPA user, but enrol them in each course for which you wish to give tool access.
 
-The WebPA external service must have the `Enabled` and `Authorised users only` boxes checked and have the
+The `My LTI Tool` external service must have the `Enabled` and `Authorised users only` boxes checked and have the
 following functions added:
 
 * core_enrol_get_enrolled_users
