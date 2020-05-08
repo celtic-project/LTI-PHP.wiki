@@ -4,6 +4,6 @@
 * [[System requirements]]
 * [[Installation]]
 * [[Usage]]
-  * [[API hooks]]
 * [[Services]]
+* [[API hooks]]
 * [[Version history]]
