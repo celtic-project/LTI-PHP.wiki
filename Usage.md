@@ -1,6 +1,6 @@
 ## Class definitions
 
-Please refer to the [class definition documentation](http://www.spvsoftwareproducts.com/php/lti/phpdocs.html) for details of the classes defined in this library.
+Please refer to the [class definition documentation](http://www.spvsoftwareproducts.com/php/lti/docs) for details of the classes defined in this library.
 
 ## Specifying a data connector
 
