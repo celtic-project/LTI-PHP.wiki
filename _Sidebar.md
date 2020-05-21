@@ -6,4 +6,5 @@
 * [[Usage]]
 * [[Services]]
 * [[API hooks]]
+* [[Logging]]
 * [[Version history]]
