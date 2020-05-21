@@ -1,5 +1,3 @@
-## Logging
-
 The `Util` class includes a static property named `logLevel` which can be used to control the sending of log messages
 to the PHP error log.  This property should be given one of three values defined as constants in the class:
 
