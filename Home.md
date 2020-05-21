@@ -11,4 +11,5 @@
     * [[Tool settings]]
     * [[Membership]]
 * [[API hooks]]
+* [[Logging]]
 * [[Version history]]
