@@ -97,7 +97,7 @@ CREATE TABLE lti2_consumer (
   created datetime NOT NULL,
   updated datetime NOT NULL,
   PRIMARY KEY (consumer_pk)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 ALTER TABLE lti2_consumer
   ADD UNIQUE INDEX lti2_consumer_consumer_key_UNIQUE (consumer_key256 ASC);
@@ -107,7 +107,7 @@ CREATE TABLE lti2_nonce (
   value varchar(50) NOT NULL,
   expires datetime NOT NULL,
   PRIMARY KEY (consumer_pk, value)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 ALTER TABLE lti2_nonce
   ADD CONSTRAINT lti2_nonce_lti2_consumer_FK1 FOREIGN KEY (consumer_pk)
@@ -123,7 +123,7 @@ CREATE TABLE lti2_context (
   created datetime NOT NULL,
   updated datetime NOT NULL,
   PRIMARY KEY (context_pk)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 ALTER TABLE lti2_context
   ADD CONSTRAINT lti2_context_lti2_consumer_FK1 FOREIGN KEY (consumer_pk)
@@ -144,7 +144,11 @@ CREATE TABLE lti2_resource_link (
   created datetime NOT NULL,
   updated datetime NOT NULL,
   PRIMARY KEY (resource_link_pk)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+ALTER TABLE lti2_resource_link
+  ADD CONSTRAINT lti2_resource_link_lti2_consumer_FK1 FOREIGN KEY (consumer_pk)
+  REFERENCES lti2_consumer (consumer_pk);
 
 ALTER TABLE lti2_resource_link
   ADD CONSTRAINT lti2_resource_link_lti2_context_FK1 FOREIGN KEY (context_pk)
@@ -163,12 +167,11 @@ ALTER TABLE lti2_resource_link
 CREATE TABLE lti2_user_result (
   user_result_pk int(11) AUTO_INCREMENT,
   resource_link_pk int(11) NOT NULL,
-  lti_user_id varchar(255) NOT NULL,
   lti_result_sourcedid varchar(1024) NOT NULL,
   created datetime NOT NULL,
   updated datetime NOT NULL,
   PRIMARY KEY (user_result_pk)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 ALTER TABLE lti2_user_result
   ADD CONSTRAINT lti2_user_result_lti2_resource_link_FK1 FOREIGN KEY (resource_link_pk)
@@ -183,7 +186,7 @@ CREATE TABLE lti2_share_key (
   auto_approve tinyint(1) NOT NULL,
   expires datetime NOT NULL,
   PRIMARY KEY (share_key_id)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 ALTER TABLE lti2_share_key
   ADD CONSTRAINT lti2_share_key_lti2_resource_link_FK1 FOREIGN KEY (resource_link_pk)
