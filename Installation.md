@@ -167,6 +167,7 @@ ALTER TABLE lti2_resource_link
 CREATE TABLE lti2_user_result (
   user_result_pk int(11) AUTO_INCREMENT,
   resource_link_pk int(11) NOT NULL,
+  lti_user_id varchar(255) NOT NULL,
   lti_result_sourcedid varchar(1024) NOT NULL,
   created datetime NOT NULL,
   updated datetime NOT NULL,
