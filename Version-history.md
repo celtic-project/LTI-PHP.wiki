@@ -6,3 +6,4 @@ This library is based on the [PHP LTI Tool Provider classes](http://www.spvsoftw
 | 3.1.1   |  3-Apr-19 | Move HTTPMessage class to Http\HttpMessage (old class is deprecated).<br>Fix PHP 7 issue with parsing XML.<br>Remove leftover test code. |
 | 3.1.2   |  3-Apr-19 | Update domnodeToArray method. |
 | 3.2.0   |  8-May-20 | Add Result and Score services<br>Add Names and Role Provisioning service<br>Add support for OAuth 1 connections security update<br>Add sourcedid and username properties to User object<br>Fix bug in checking JSON-LD contexts<br>Add timeout to Curl HTTP requests |
+| 3.2.1   | 11-Jun-20 | Improved logging options<br>Fix processing of share keys<br>Other minor bug fixes |
