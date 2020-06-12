@@ -6,7 +6,7 @@ Add the following entry to the require element of the `composer.json` file for y
 
 ```
   "require" : {
-    "celtic/lti": "*"
+    "celtic/lti": "^3.1.0"
   },
 ```
 
