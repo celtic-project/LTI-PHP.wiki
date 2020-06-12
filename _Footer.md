@@ -1,1 +1,1 @@
-&copy; 2019 Stephen P Vickers. All Rights Reserved.
+&copy; 2020 Stephen P Vickers. All Rights Reserved.
