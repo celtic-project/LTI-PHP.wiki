@@ -68,9 +68,9 @@ The library supports the following databases as standard; follow the link for an
 the tables:
 
 * [MySQL](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti3-tables-mysql.sql)
-* [SQL server](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti3-tables-mysql.sql)
-* [Oracle](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti3-tables-mysql.sql)
-* [PostgreSQL](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti3-tables-mysql.sql)
+* [SQL server](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti3-tables-mssql.sql)
+* [Oracle](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti3-tables-oracle.sql)
+* [PostgreSQL](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti3-tables-pgsql.sql)
 
 The MySQL script is shown here as an example.
 
