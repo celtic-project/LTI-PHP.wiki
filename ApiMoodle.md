@@ -63,8 +63,8 @@ The role assigned to the `My LTI Tool` user must have the following capabilities
 * `moodle/course:useremail`
 * `moodle/course:view`
 * `moodle/role:review`
+* `moodle/user:viewalldetails`
 * `moodle/user:viewdetails`
-* `moodle/user:viewhiddendetails`
 * `webservice/rest:use`
 * `moodle/site:accessallgroups`
 * `moodle/site:viewfullnames`
