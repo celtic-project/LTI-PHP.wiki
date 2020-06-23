@@ -17,7 +17,7 @@ This library currently supports the following API hooks:
 
 The parameter type hooks are useful when an ID value other than the LTI value is needed to be used with the tool consumer API.
 For example, the LTI user ID passed by Canvas cannot be used for making API requests; Canvas uses its own internal user ID
-value with its API.  The User ID API hookm=, therefore, allows this internal user ID to be used as the LTI user ID to avoid
+value with its API.  The User ID API hook, therefore, allows this internal user ID to be used as the LTI user ID to avoid
 this issue.
 
 The library currently includes support for the following API hooks (follow the links for more details of each one):
