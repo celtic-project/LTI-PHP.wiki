@@ -1,5 +1,3 @@
-## Outcomes service
-
 A grade book entry for a specific user is identified by their associated result sourcedid; this value is passed when the user launches the tool and is automatically retained by the library for future use.  The result sourcedid for the current user could be saved as a session variable as part of the `onLaunch` method, but the value may be obtained by loading the `User` record from its user ID:
 
 ```

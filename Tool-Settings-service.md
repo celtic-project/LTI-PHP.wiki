@@ -1,5 +1,3 @@
-## Tool Settings service
-
 LTI 2.0 introduced a tool settings service.  Settings can be instantiated at three different levels in the tool consumer:
 * consumer
 * context
@@ -49,7 +47,7 @@ would generate a result array of:
 
 ```
 array (
-  'link' => 
+  'link' =>
   array (
     'level' => 'link',
     'link' => 'bottom',
@@ -67,17 +65,17 @@ which would have returned:
 
 ```
 array (
-  'link' => 
+  'link' =>
   array (
     'level' => 'link',
     'link' => 'bottom',
   ),
-  'context' => 
+  'context' =>
   array (
     'level' => 'context',
     'context' => 'middle',
   ),
-  'system' => 
+  'system' =>
   array (
     'level' => 'consumer',
     'consumer' => 'top',
@@ -112,16 +110,16 @@ would return:
 
 ```
 array (
-  'link' => 
+  'link' =>
   array (
     'level' => 'link',
     'link' => 'bottom',
   ),
-  'context' => 
+  'context' =>
   array (
     'context' => 'middle',
   ),
-  'system' => 
+  'system' =>
   array (
     'consumer' => 'top',
   ),

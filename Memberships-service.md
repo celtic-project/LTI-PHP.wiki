@@ -1,6 +1,4 @@
-## Membership service
-
-The Membership service allows a tool provider to obtain a list of users enrolled in a context.  The response is returned as an array of `User` objects.  The context may be obtained by using its primary key, its context ID or via a resource link ID which is known to belong to that context:
+The Memberships service allows a tool provider to obtain a list of users enrolled in a context.  The response is returned as an array of `User` objects.  The context may be obtained by using its primary key, its context ID or via a resource link ID which is known to belong to that context:
 
 ```
 $context = LTI\Context::fromRecordId($context_pk);
@@ -23,7 +21,7 @@ The memberships for the context can then be obtained by a simple call to the `ge
 $users = $context->getMemberships();
 ```
 
-Similarly, use the resource link instance to get a list of users with acces to the resource link:
+Similarly, use the resource link instance to get a list of users with access to the resource link:
 
 ```
 $users = $resource_link->getMemberships();
@@ -33,9 +31,7 @@ Note that the `role` and `limit` options of this service are not yet supported.
 
 ## Memberships extension service
 
-The above methods will use the Memberships extension service if the official Membership service was not
-offered by the tool consumer.  This service also supports the option of returning group information.
-For example, this request:
+The above methods will use the Memberships extension service if the official Membership service was not offered by the tool consumer.  This service also supports the option of returning group information.  For example, this request:
 
 ```
 $users = $resource_link->getMemberships(true);
