@@ -1,6 +1,6 @@
 ## PHP source files
 
-This page describes the installation of version 4 of the library; **follow this link for details relating to [version 3](Installation version 3)**.
+This page describes the installation of version 4 of the library; **follow this link for details relating to [[version 3|Installation version 3]]**.
 
 ### Using Composer
 
