@@ -31,26 +31,23 @@ The following configuration options are supported:
 | moodle.grouping_prefix  | No  | A prefix which a grouping name must match before it is considered to be included in the results  | Group  |
 | moodle.per_page  | No  | Maximum number of records to be requested per message.  The default is 50; use a value of 0 to remove the limit. | 100  |
 
-These configuration options should be saved in the settings area of the tool consumer record; for example:
+These configuration options should be saved in the settings area of the platform record; for example:
 
 ```
-$toolConsumer->setSetting('moodle.per_page', '75');
+$platform->setSetting('moodle.per_page', '75');
 ```
 
-The options must be specified for each Moodle instance defined within the tool provider at least the base URL
+The options must be specified for each Moodle instance defined within the tool at least the base URL
 and access token will be different for each.
 
 ### Prerequisites
 
-The API hook uses the [Moodle web services](https://docs.moodle.org/en/Using_web_services) which are
-documented on the Moodle site and within Moodle on the page at `Site administration / Plugins / Web services`.  The Moodle instance must be configured to authorise the access from the tool provider.  This
-involves the following steps:
+The API hook uses the [Moodle web services](https://docs.moodle.org/en/Using_web_services) which are documented on the Moodle site and within Moodle on the page at `Site administration / Plugins / Web services`.  The Moodle instance must be configured to authorise the access from the tool.  This involves the following steps:
 
 1. Enable web services (see ` Site administration / Advanced features`)
 1. Enable the REST protocol (see ` Site administration / Plugins / Web services / Manage protocols`)
 1. Create a user (e.g. named `My LTI Tool Service`) (see ` Site administration | Users | Accounts`)
-1. Create a role (e.g. named `My LTI Tool` and assign it to the user (see below)
-(see ` Site administration | Users | Permissions | Define roles`)
+1. Create a role (e.g. named `My LTI Tool` and assign it to the user (see below) (see ` Site administration | Users | Permissions | Define roles`)
 1. Add an external service (e.g. named `My LTI Tool web service` with a short name of `myltitool`) (see ` Site administration | Plugins | Web services`)
    * add functions to the service (see below)
    * add the `My LTI Tool` user as an authorised user of the service

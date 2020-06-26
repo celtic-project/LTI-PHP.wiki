@@ -8,3 +8,4 @@ This library is based on the [PHP LTI Tool Provider classes](http://www.spvsoftw
 | 3.2.0   |  8-May-20 | Add Result and Score services<br>Add Names and Role Provisioning service<br>Add support for OAuth 1 connections security update<br>Add sourcedid and username properties to User object<br>Fix bug in checking JSON-LD contexts<br>Add timeout to Curl HTTP requests |
 | 3.2.1   | 11-Jun-20 | Improved logging options<br>Fix processing of share keys<br>Other minor bug fixes |
 | 3.3.0   | 25-Jun-20 | Added support for Line Item service<br>Enhancements to ApiHook classes<br>Other minor bug fixes |
+| 4.0.0   | 26-Jun-20 | Add support for LTI 1.3<br>Switch to new LTI terminology of *Platform* and *Tool*<br>Remove support for consumer keys longer than 255 characters |

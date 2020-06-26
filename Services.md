@@ -1,19 +1,68 @@
 The class library provides support for the following services:
 
-* [[Outcomes|Outcomes service]] (Basic Outcomes service in LTI 1.1 and the unofficial Outcomes extension service and the Result and Score services included in the Assignment and Grade services specification)
-* [[Tool Settings|Tool Settings service]] (including the unofficial Setting extension service)
-* [[Memberships|Memberships service]]/Names and Role Provisioning services (including the unofficial Memberships extension service)
-* [[Line Item|Line Item service]] from the Assignment and Grade services specification
+* [[Outcomes service]] (Basic Outcomes service in LTI 1.1 and the unofficial Outcomes extension service, as well as the Result and Score services included in the Assignment and Grade services specification)
+* [[Tool Settings service]] (including the unofficial Setting extension service)
+* [[Memberships service]]/Names and Role Provisioning services (including the unofficial Memberships extension service)
+* [[Line Item service]]/Line item service (including sending and receiving outcomes using the Result and Score services)
 
-In order to submit a service request, the related object is required.  For example, the Outcomes service requires the related resource link instance.  If the service requests are to be made during a user's session, then retaining the primary key of the resource link in a session variable is recommended.  This would then allow the resource link instance to be opened as follows:
-
-```
-$resource_link = LTI\ResourceLink::fromRecordId($_SESSION['resource_link_pk'], $db_connector);
-```
-
-Otherwise using the consumer key and resource link ID is likely to be the most convenient mechansim:
+In order to submit a service request, the related object is required.  For example, the Outcomes service requires the related resource link instance.  If the service requests are to be made during a user's session, then retaining the primary key of the resource link (obtained from the `getRecordId()` method) in a session variable is recommended.  This would then allow the resource link instance to be opened as follows:
 
 ```
-$consumer = new LTI\ToolConsumer($consumer_key, $db_connector);
-$resource_link = LTI\ResourceLink::fromConsumer($consumer, $resource_link_id);
+$resourceLink = LTI\ResourceLink::fromRecordId($_SESSION['resource_link_pk'], $dataConnector);
 ```
+
+Otherwise using the platform record ID (saved in the session when the user first launched) and the resource link ID is likely to be the most convenient mechansim:
+
+```
+$platform = LTI\Platform::fromPlatformId($_SESSION['platform_pk'], $dataConnector);
+$resourceLink = LTI\ResourceLink::fromPlatform($platform, $resourceLinkId);
+```
+
+Context objects can be initialised in a similar manner.
+
+## LTI 1.3
+
+LTI 1.3 does not sign each service request; instead an access token must be obtained which is then passed to authorise each service request.  The request for an access token involves a signed JWT for which a private key is required.  In addition, the access token may be requested for use with more than one service.  This library works on the assumption that a single access token will be used with each platform, so the tokens will be requested for all the services a tool might use.
+
+### Updating the tool class definition
+
+The additional data required for LTI 1.3 can be defined by extending the *Tool* class which will already exist for processing launch messages.  For example:
+
+```
+use ceLTIc\LTI;
+
+class MyApp extends LTI\Tool {
+
+    function __construct($dataConnector) {
+
+        parent::__construct($dataConnector);
+...
+        $this->baseUrl = 'https://tool.com';
+        $this->signatureMethod = 'RS256';
+        $this->kid = 'ep4ldfldgljl';
+        $this->rsaKey = <<< EOD
+-----BEGIN RSA PRIVATE KEY-----
+Insert private key here
+-----END RSA PRIVATE KEY-----
+EOD;
+      $this->requiredScopes = array(
+          LTI\Service\LineItem::$SCOPE,
+          LTI\Service\Score::$SCOPE,
+          LTI\Service\Result::$SCOPE
+      );
+
+    }
+...
+}
+...
+// Define the default tool
+LTI\Tool::$defaultTool = new MyApp();
+```
+
+The base URL (also required for LTI 2) is used as the `iss` claim in the JWT sent to the platform's authorisation server.  The `kid` property can be any string and is only required if the tool offers a JWKS endpoint from which platforms can retrieve the tool's public key.  The private key may be set by reference to a value defined elsewhere; it is important to keep this value secure.  The `requiredScopes` is an array of all the scopes used by the tool so that access token requests can be approproately scoped.  If left empty, only the scope of the service being used will be requested, so if another service is used later, another access token will have to be requested.
+
+Platforms may either be provided with the tool's public key or a JSON Web Key endpoint can be added to the tool - see the `jwks.php` file in the [sample Rating application](https://github.com/celtic-project/Rating-PHP) for example code which implements this functionality.
+
+### Access tokens
+
+When a service request is to be made any existing, unexpired access token obtained from the platform will be used.  If the request fails (or if there is no access token to use) a new access token will be requested.  The request will include the scope for the service being used as well as any other scopes specified `requiredScopes` property of the default tool (see above).  In that way the access token should be usable by any service request the tool makes until it expires.  No methods are provided for using the access token service directly as this is all handled automatically by the library when a service request is made.

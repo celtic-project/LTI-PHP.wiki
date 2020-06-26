@@ -14,11 +14,11 @@ The hooks should be registered as follows:
 
 ```
 use ceLTIc\LTI\ApiHook\ApiHook;
-use ceLTIc\LTI\ToolProvider;
+use ceLTIc\LTI\Tool;
 use ceLTIc\LTI\Context;
 use ceLTIc\LTI\ResourceLink;
 
-ToolProvider::registerApiHook(ApiHook::$USER_ID_HOOK, 'canvas', 'ceLTIc\LTI\ApiHook\canvas\CanvasApiToolProvider');
+Tool::registerApiHook(ApiHook::$USER_ID_HOOK, 'canvas', 'ceLTIc\LTI\ApiHook\canvas\CanvasApiTool');
 Context::registerApiHook(ApiHook::$MEMBERSHIPS_SERVICE_HOOK, 'canvas', 'ceLTIc\LTI\ApiHook\canvas\CanvasApiContext');
 ResourceLink::registerApiHook(ApiHook::$MEMBERSHIPS_SERVICE_HOOK, 'canvas', 'ceLTIc\LTI\ApiHook\canvas\CanvasApiResourceLink');
 ```
@@ -34,20 +34,18 @@ The following configuration options are supported:
 | canvas.group_set_prefix  | No  | A prefix which a grouping name must match before it is considered to be included in the results  | Group  |
 | canvas.per_page  | No  | Maximum number of records to be requested per message.  The default is 50; use a value of 0 to remove the limit. | 100  |
 
-These configuration options should be saved in the settings area of the tool consumer record; for example:
+These configuration options should be saved in the settings area of the platform record; for example:
 
 ```
-$toolConsumer->setSetting('canvas.per_page', '75');
+$platform->setSetting('canvas.per_page', '75');
 ```
 
-The options must be specified for each Canvas instance defined within the tool provider at least the domain
+The options must be specified for each Canvas instance defined within the tool at least the domain
 and access token will be different for each.
 
 ### Prerequisites
 
-The API hook uses the Canvas web services which are
-documented on the `/doc/api/live` page of each site.  The Canvas instance must be configured to authorise the access from the tool provider.  This involves generating an access token for a user with sufficient privileges
-to access the enrolments for each course (see the `Settings` page for the user).
+The API hook uses the Canvas web services which are documented on the `/doc/api/live` page of each site.  The Canvas instance must be configured to authorise the access from the tool.  This involves generating an access token for a user with sufficient privileges to access the enrolments for each course (see the `Settings` page for the user).
 
 ### Limitations
 
