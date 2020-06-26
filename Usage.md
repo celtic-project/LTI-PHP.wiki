@@ -1,6 +1,6 @@
 ## Class definitions
 
-This page describes the usage of version 4 of the library; **follow this link for details relating to [version 3](Usage version 3)**.
+This page describes the usage of version 4 of the library; **follow this link for details relating to [[version 3|Usage version 3]]**.
 
 Please refer to the [class definition documentation](http://www.spvsoftwareproducts.com/php/lti/docs) for details of the classes defined in this library.  The [sample Rating application](https://github.com/celtic-project/Rating-PHP) provides a working example of the usage of this library.
 
