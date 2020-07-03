@@ -9,3 +9,4 @@ This library is based on the [PHP LTI Tool Provider classes](http://www.spvsoftw
 | 3.2.1   | 11-Jun-20 | Improved logging options<br>Fix processing of share keys<br>Other minor bug fixes |
 | 3.3.0   | 25-Jun-20 | Added support for Line Item service<br>Enhancements to ApiHook classes<br>Other minor bug fixes |
 | 4.0.0   | 26-Jun-20 | Add support for LTI 1.3<br>Switch to new LTI terminology of *Platform* and *Tool*<br>Remove support for consumer keys longer than 255 characters |
+| 4.0.1   | 3-Jul-20  | Miscellaneous bug fixes |
