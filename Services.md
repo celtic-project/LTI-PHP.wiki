@@ -65,7 +65,7 @@ Platforms may either be provided with the tool's public key or a JSON Web Key en
 
 ### Access tokens
 
-When a service request is to be made any existing, unexpired access token obtained from the platform will be used.  If the request fails (or if there is no access token to use) a new access token will be requested.  The request will include the scope for the service being used as well as any other scopes specified `requiredScopes` property of the default tool (see above).  In that way the access token should be usable by any service request the tool makes until it expires.  No methods are provided for using the access token service directly as this is all handled automatically by the library when a service request is made.
+When a service request is to be made any existing, unexpired access token obtained from the platform will be used.  If the request fails (or if there is no access token to use) a new access token will be requested.  The request will include the scope for the service being used as well as any other scopes specified `requiredScopes` property of the default tool (see above).  In that way the access token should be usable by any service request the tool makes until it expires.  If this also fails then an access token is requested for the specific scope required in case the previous requst was rejected because the platform did not accept all of the requested scopes and rejected them all as a result.  No methods are provided for using the access token service directly as this is all handled automatically by the library when a service request is made.
 
 The IMS specification does not prescribe a scope for older services so the following are recommended:
 
@@ -77,5 +77,3 @@ The IMS specification does not prescribe a scope for older services so the follo
   * *Memberships:* https://purl.imsglobal.org/spec/lti-ext/scope/memberships
   * *Setting:* https://purl.imsglobal.org/spec/lti-ext/scope/setting
   * *Assessment:* https://purl.imsglobal.org/spec/lti-ext/scope/assessment
-
-The library does not provide a means of passing the scope when using one of these services so, in the unlikely event that a tool wishes to make use of one of them with the new security model, its scope should be included in the tool's `requiredScopes` property.  In that way the scope will be included in all requests for an access token (see above).

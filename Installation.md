@@ -26,7 +26,9 @@ require_once('vendor/autoload.php');
 
 ### Manual installation
 
-To install the library, clone the `src` directory from the repository into your desired application directory (for example, `.../vendor/ceLTIc/LTI/src`).  The class files can be automatically loaded into your web application by loading a file like the following:
+To install the library, clone the `src` directory from the repository into your desired application directory (for example, `.../vendor/ceLTIc/LTI/src`).  The same should be done for the dependent [Firebase JWT library](https://github.com/firebase/php-jwt).
+
+The class files can be automatically loaded into your web application by loading a file like the following (which is assumed to be located in the `vendor` directory where the dependent classes have been installed):
 
 ```
 <?php
@@ -37,23 +39,27 @@ To install the library, clone the `src` directory from the repository into your 
  */
  spl_autoload_register(function ($class) {
 
-     // Base directory for the class files
-     $base_dir = __DIR__ . DIRECTORY_SEPARATOR . 'vendor' . DIRECTORY_SEPARATOR;
+     // base directory for the class files
+     $base_dir = __DIR__ . DIRECTORY_SEPARATOR;
 
      // Replace the namespace prefix with the base directory, replace namespace
      // separators with directory separators in the relative class name, append
      // with .php
      $file = $base_dir . preg_replace('/[\\\\\/]/', DIRECTORY_SEPARATOR, $class) . '.php';
 
-     // Update location if class requested is from the LTI class library
+     // Update location if class requested is from the ceLTIc\LTI class library
      $file = str_replace(DIRECTORY_SEPARATOR . 'ceLTIc' . DIRECTORY_SEPARATOR . 'LTI' . DIRECTORY_SEPARATOR,
-         DIRECTORY_SEPARATOR . 'ceLTIc' . DIRECTORY_SEPARATOR . 'LTI' . DIRECTORY_SEPARATOR . 'src' . DIRECTORY_SEPARATOR, $file);
+         DIRECTORY_SEPARATOR . 'celtic' . DIRECTORY_SEPARATOR . 'lti' . DIRECTORY_SEPARATOR . 'src' . DIRECTORY_SEPARATOR, $file);
+
+     // Update location if class requested is from the Firebase\php-jwt class library
+     $file = str_replace(DIRECTORY_SEPARATOR . 'Firebase' . DIRECTORY_SEPARATOR . 'JWT' . DIRECTORY_SEPARATOR,
+         DIRECTORY_SEPARATOR . 'firebase' . DIRECTORY_SEPARATOR . 'php-jwt' . DIRECTORY_SEPARATOR . 'src' . DIRECTORY_SEPARATOR,
+         $file);
 
      // If the file exists, require it
      if (file_exists($file)) {
          require($file);
      }
-
  });
 
 ?>
