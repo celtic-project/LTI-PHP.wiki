@@ -1,8 +1,11 @@
-A grade book entry for a specific user is identified by their associated result sourcedid; this value is passed when the user launches the tool and is automatically retained by the library for future use.  The result sourcedid for the current user could be saved as a session variable as part of the `onLaunch` method, but the value may be obtained by loading the `UserResult` record from its user ID:
+The library supports the following outcomes-related services:
 
-```
-$user = LTI\UserResult::fromResourceLink($resourceLink, $ltiUserId);
-```
+* Basic Outcomes service (defined in LTI 1.1)
+* Score publish service (defined in Assignment and Grades Services)
+* Result service (defined in Assignment and Grades Services)
+* Unofficial Outcomes extension service
+
+Support is also included for the `resultData` extension to the Basic Outcomes service.  The `doOutcomesService` method in this library will automatically use whichever of these services is avaialable.
 
 The user's grade may be retrieved from the grade book in the platform using a read operation:
 
@@ -42,8 +45,25 @@ $pointsPossible = 75;
 $activityProgress = 'Submitted';
 $gradingProgress = 'Pending';
 $outcome = new LTI\Outcome($score, $pointsPossible, $activityProgress, $gradingProgress);
+$outcome->comment = 'Good work!';
 $ok = $resourceLink->doOutcomesService(LTI\ResourceLink::EXT_WRITE, $outcome, $user);
 ```
+
+## Basic Outcomed service
+
+When using the Basic Outcomes service, a grade book entry for a specific user is identified by their associated result sourcedid; this value is passed when the user launches the tool and is automatically retained by the library for future use.  The result sourcedid for the current user could be saved as a session variable as part of the `onLaunch` method, but the value may be obtained by loading the `UserResult` record from its user ID:
+
+```
+$user = LTI\UserResult::fromResourceLink($resourceLink, $ltiUserId);
+```
+
+The `comment` property of an `Outcome` object will also be used when the `resultData` extension is supported.  If the value is a URL then this will be passed as either a `url` or `ltiLaunchUrl` element, depending upon which is noted as being supported in the `ext_outcome_data_values_accepted` parameter passed in message from the platform.  Otherwise, the comment is passed as `text`.  The format used can be forced by setting the parameter value accordingly; for example:
+
+```
+$resourceLink->setSetting('ext_outcome_data_values_accepted', 'ltiLaunchUrl');
+```
+
+will send the comment value as an LTI launch URL.
 
 ## Outcomes extension service
 

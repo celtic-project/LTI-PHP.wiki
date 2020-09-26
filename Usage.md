@@ -1,4 +1,16 @@
-## Class definitions
+The library acts as an interface between the two systems to be connected using LTI.  It captures data en route from a platform to a tool and saves these in a storage device, such as a database.  Support for a range of databases is included in the library:
+
+* MySQL/MySQLi
+* SQL Server
+* Oracle
+* PostgreSQL
+* PHP PDO drivers
+
+But a bespoke data connector can be defined to handle other forms of storage or to accommodate different database structures.
+
+The handling of LTI [[messages|Messages]] and [[service requests|Services]] are covered in separate sections.
+
+## Library class definitions
 
 This page describes the usage of version 4 of the library; **follow this link for details relating to [[version 3|Usage version 3]]**.
 
@@ -75,7 +87,7 @@ $dataConnector = DataConnector\DataConnector::getDataConnector($db, 'app1_', 'oc
 When using the PHP pg library, connect to the database in the normal way (using a server name, user name and password) and use the pg link identifier which is returned to create the data connector.  A table name prefix (e.g. 'app1_') can be optionally included.
 
 ```
-use ceLTIc\LTI\DataConnector;
+````use ceLTIc\LTI\DataConnector;
 
 /*
   Example: $dbServer= 'host=localhost port=5432 dbname=test';
@@ -168,7 +180,9 @@ $platform->save();
 
 ### LTI 1.3
 
-...
+LTI 1.3 replaces the OAuth 1.0A security model with the use of JSON Web Tokens (JWTs) signed with an RSA private key.  The matching public key is used to verify the signed JWT.  Platforms and tools may share their public keys with the other party out-of-band, or via a JSON Web Key Set (JWKS) URL (JKU).
+
+A tool should initialise its platform object with the data provided by it; for example:
 
 ```
 use ceLTIc\LTI;
@@ -178,53 +192,26 @@ $platform->name = 'Testing';
 $platform->authorizationServerId = null;  // defaults to the Access Token URL
 $platform->authenticationUrl = 'https://platform.edu/auth';
 $platform->accessTokenUrl = 'https://platform.edu/token';
-$platform->rsaKey = null;
+$platform->rsaKey = null;  // a public key is not required if a JKU is available
 $platform->jku = 'https://platform.edu/jwks';
 $platform->signatureMethod = 'RS256';
 $platform->enabled = true;
 $platform->save();
 ```
 
-The `rsaKey` property is used to record a platform's public key; this may be specified in either PEM format or JSON format (as returned from a JWKS endpoint).  It is not required if a `jku` endpoint is available, although the library does not currently cache public keys retrieved from such an endpoint so there is a performance gain from recording the public key in the platform's record.  If a signature verification fails when using the public key specified and a jku endpoint is also defined, then a second verification will be attempted using th public key retrieved from this endpoint.  Thus, the verification should not fail when a key is changed; the system will fallback to the retrieving the new one.  The failure of the verification with the public key will be reported as an error, so if you have error-level logging enabled, you can check your log files for reports of outdated keys.
+The `rsaKey` property is used to record a platform's public key; this may be specified in either PEM format or JSON format (as returned from a JWKS endpoint).  It is not required if a `jku` property value is available, although the library does not currently cache public keys retrieved from such an endpoint so there is a performance gain from recording the public key in the platform's record.  If a signature verification fails when using the public key specified and a JKU endpoint is also defined, then a second verification will be attempted using the public key retrieved from this endpoint.  Thus, the verification should not fail when a key is changed; the system will fallback to retrieving the new one.  The failure of the verification with the public key will be reported as an error, so if you have error-level logging enabled, you can check your log files for reports of outdated keys.
 
-### All versions of LTI
-
-A platform may be defined which supports all versions of LTI by combining the above examples to record both sets of details.  **It is important that, when unused, the Platform ID, Client ID and Deployment ID properties are set to a value of `null` (the default) rather than an empty string to ensure that unique database constraints are not violated.**
-
-## Validating a launch request
-
-The primary use case for the classes is to validate an incoming launch request from a platform. Once a record has been initialised for the platform (see above), the verification of the authenticity of the LTI launch request is handled automatically by the `Tool` class.  A sub-class is created and the `onLaunch` method overridden to define the code to be run when a valid launch request is received.
+The tool should be initialised with its private key for use with signing service requests of return messages to the platform.  The private key must be kept secure; for the sake of this example, a PHP named constant is used; for example:
 
 ```
-use ceLTIc\LTI;
-
-class MyApp extends LTI\Tool {
-
-    function onLaunch() {
-
-        // Insert code here to handle incoming connections - use the user,
-        // context and resourceLink properties of the class instance
-        // to access the current user, context and resource link.
-
-    }
-
-}
-
-$tool = new MyApp($dataConnector);
-$tool->handleRequest();
+define('PRIVATE_KEY',  <<< EOD
+-----BEGIN RSA PRIVATE KEY-----
+[Insert private key here]
+-----END RSA PRIVATE KEY-----
+EOD;
 ```
 
-The `handleRequest` method checks the authenticity of the incoming request.  For LTI 1.0/1.1/1.2/2.0 it does this by verifying:
-
-* the OAuth signature (using the shared secret recorded for the platform),
-* the timestamp is within a defined limit of the current time, and
-* the nonce value has not been previously used.
-
-For requests using LTI 1.3 a request is automatically sent to the platform's Authentication URL with JWT returned being verified using the platform's public key (either as recorded in the database or as retrieved from the JSON Web Key URL) and the current time.
-
-Only if the request passes all the checks is the `onLaunch` method called.  The process also captures various standard launch parameters to allow access to services.
-
-When a launch is not valid, a message is returned to the platform with a more detailed reason to be logged.  If the tool's debug mode is set then the more detailed reason for the failure is also displayed to the user.  Debug mode can be set in your code; for example:
+The tool can be initialised in its `__construct` method, for example:
 
 ```
 use ceLTIc\LTI;
@@ -234,110 +221,30 @@ class MyApp extends LTI\Tool {
     function __construct($dataConnector)
     {
         parent::__construct($dataConnector);
-        $this->debugMode = true;
+        $this->rsaKey = PRIVATE_KEY;
     }
-
 ...
-
 }
-```
 
-or, alternatively:
-
-```
 $tool = new MyApp($dataConnector);
-$tool->debugMode = true;
-$tool->handleRequest();
 ```
 
-In adition a platform can trigger debug mode by including a custom parameter of `debug=true` in its launch message.
-
-When debug mode is active more detailed messages are also sent to the PHP error log.  These debug log messages can also be activated on a per-platform basis by saving a platform with its debug mode set; for example:
-
-```
-use ceLTIc\LTI;
-
-$platform = LTI\Platform::fromConsumerKey('testing.edu', $dataConnector);
-$platform->name = 'Testing';
-$platform->secret = 'ThisIsASecret!';
-$platform->enabled = true;
-$platform->debugMode = true;
-$platform->save();
-```
-
-This allows debug-level logging to be activated for specific platforms only.
-
-### The onLaunch method
-
-The `onLaunch` method may be used to:
-* create the user account if it does not already exist (or update it if it does);
-* create any workspace required for the resource link if it does not already exist (or update it if it does);
-* establish a new session for the user (or otherwise log the user into the tool application);
-* keep a record of the return URL for the platform (for example, in a session variable);
-* set the URL for the home page of the application so the user may be redirected to it.
-
-Even though a request may be in accordance with the LTI specification, a tool may still choose to reject it because, for example, not all of the required data has been passed.  A request may be rejected as follows:
-
-* set the `ok` property to `false`;
-* optionally set an error message to return to the user (if the platform supports this facility).
-
-For example:
-
-```
-function onLaunch() {
-
-    ...
-
-    $this->ok = false;
-    $this->reason = 'Incomplete data in launch message';
-
-}
-```
-
-### Content-item/deep linking and registration messages
-
-If your tool also supports the Content-Item (Deep Linking) message or LTI 2 registration messages, then their associated method should also be overridden; for example:
+or, alternatively, by assignment:
 
 ```
 use ceLTIc\LTI;
 
 class MyApp extends LTI\Tool {
-
-    function onLaunch() {
-
-      // Insert code here to handle incoming launches - use the user, context
-      // and resourceLink properties to access the current user, context and resource link.
-
-    }
-
-    function onContentItem() {
-
-      // Insert code here to handle incoming content-item requests - use the user and context
-      // properties to access the current user and context.
-
-    }
-
-    function onRegister() {
-
-      // Insert code here to handle incoming registration requests - use the user
-      // property to access the current user.
-
-    }
-
-    function onError() {
-
-      // Insert code here to handle errors on incoming connections - do not expect
-      // the user, context and resourceLink properties to be populated but check the reason
-      // property for the cause of the error.  Return TRUE if the error was fully
-      // handled by this method.
-
-    }
-
+...
 }
 
 $tool = new MyApp($dataConnector);
-$tool->handleRequest();
+$tool->rsaKey = PRIVATE_KEY;
 ```
+
+### Supporting all versions of LTI
+
+A platform may be defined which supports all versions of LTI by combining the above examples to record both sets of details.  **It is important that, when unused, the Platform ID, Client ID and Deployment ID properties are set to a value of `null` (the default) rather than an empty string to ensure that unique database constraints are not violated.**
 
 ## Protecting a consumer key
 
@@ -368,49 +275,3 @@ $platform->save();
 ```
 
 Note that the default value of the `enableFrom` property is `null` which means that access is available immediately.  A `null` value for the `enableUntil` property means that access does not automatically expire (this is also the default).
-
-## Content-item/deep linking resource link IDs
-
-One of the differences in handling a content-item/deep linking message request is that any LTI links your tool passes back to be created will not yet have an associated resource link ID.  One solution to this is to create an internal resource link ID for the resource and add this as a custom parameter to the link with a name of `content_item_id`.  When a launch request is received from a resource link ID which is not recognised and this custom parameter is present, a check is made for a resource link with the value of the parameter.  If found, the resource link ID is updated with the resource link ID from the launch request and the custom parameter will be ignored on any subsequent launches.  In this way, the resource created via a content-item request will be automatically connected to the resource link created in the platform.  For example, here is some sample code based on this workflow implemented in the [sample Rating application](https://github.com/celtic-project/Rating-PHP):
-
-```
-...
-      $item = new LTI\ContentItem('LtiLink');
-      $item->setMediaType(LTI\ContentItem::LTI_LINK_MEDIA_TYPE);
-      $item->setTitle($_SESSION['title']);
-      $item->setText($_SESSION['text']);
-      $item->icon = new LTI\ContentItemImage(getAppUrl() . 'images/icon50.png', 50, 50);
-      $item->custom = array('content_item_id' => $_SESSION['resource_id']);
-      $formParams['content_items'] = LTI\ContentItem::toJson($item);
-      if (!is_null($_SESSION['data'])) {
-          $formParams['data'] = $_SESSION['data'];
-      }
-      $dataConnector = LTI\DataConnector\DataConnector::getDataConnector($db, DB_TABLENAME_PREFIX);
-      $platform = LTI\Platform::fromRecordId($_SESSION['consumer_pk'], $dataConnector);
-      $formParams = $platform->signParameters($_SESSION['return_url'], 'ContentItemSelection', $_SESSION['lti_version'], $formParams);
-      $page = LTI\Util::sendForm($_SESSION['return_url'], $formParams);
-      echo $page;
-      exit;
-...
-```
-
-The $_SESSION['resource_id'] variable contains a GUID generated on launch; this is used as the placeholder until the first launch of this item is performed and the validation of the request will automatically replace this resource link ID with the one passed in the launch parameters.
-
-## Share keys
-
-There is typically a one-to-one relationship between a link created in a platform and a resource in a tool.  When the resurces offered by a tool are sharable items, such as content, this might be a many-to-one relationship, where many links in one or more platforms can be safely associated with the same resource in the tool.  However, when the resources offered by a tool are not suitable for sharing (for example, a group activity) the relationship is likely to be restricted to one-to-one, with each link in the platform being associated with its own acitvity within the tool.  But there may be times when an instructor would like to have students from more than one course or from more than one platform (i.e. from more than one link) to engage together in an activity.  In such cases a tool could implement a mechanism by which an instructor identifies which links are to be grouped together and this mapping used to direct students into the shared activity, but this may require giving  access to data from other platforms and having a convenient mechansim for identifying the links (which may have still to be created).  Thus, this library implements a simple mechanism of *share keys* which can be used to enable users launching from multiple links to be directed into a single resource at the tool end.  The process works as follows:
-
-1.  One of the resource links is chosen to be the primary connection from which the sharing is controlled;
-1.  An instructor launched from the primary link generates a share key;
-1.  The instructor passes the share key to an instructor of a (secondary) link to be included in the shared activity;
-1.  The instructor adds the share key to the custom parameters for their secondary link within the platforms;
-1.  When the secondary link is launched, the library reports the user as having launched from the primary link and so a tool will automatically allow them to share the activity;
-1.  A share key can only be used once; a new one should be generated for each link which is to be allowed to share the primary activity.
-
-The secondary links may exist on different platforms provided they are all configured to use the same instance of the tool.  When generating a share key, an instructor may choose to automatically approve the link which uses it, or not.  In the latter case, all launches from the secondary link will fail until the instructor approves it; at least one launch will be required to activate the share arrangement before it can be approved.
-
-A share key is of the form `share_key=xyz`, where `xyz` is the unique value generated.  A share key value may have a length of up to 32 characters.  The share key custom parameter is activated on the first launch from the secondary link; thereafter its value is ignored but its presence is required to indicate that the sharing option is still required.
-
-When a sharing arrangement is in place, in the Tool's `onLaunch` method, the `resoureLink` property will refer to the primary link.  The `resourceLink` property of the `userResult` object will refer to the link from which the user actually launched.  It may be necessary to keep a record of both in your application.
-
-An example implementation of share keys can be found in the [sample LTI Rating application](https://github.com/celtic-project/Rating-PHP).  Note that the mechanism does depend upon a platform allowing custom parameters to be specified for individual LTI links; thus, it cannot be used with platforms such as Canvas which do not currently support this.

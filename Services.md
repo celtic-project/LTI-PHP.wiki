@@ -59,9 +59,13 @@ EOD;
 LTI\Tool::$defaultTool = new MyApp();
 ```
 
-The base URL (also required for LTI 2) is used as the `iss` claim in the JWT sent to the platform's authorisation server.  The `kid` property can be any string and is only required if the tool offers a JWKS endpoint from which platforms can retrieve the tool's public key.  The private key may be set by reference to a value defined elsewhere; it is important to keep this value secure.  The `requiredScopes` is an array of all the scopes used by the tool so that access token requests can be approproately scoped.  If left empty, only the scope of the service being used will be requested, so if another service is used later, another access token will have to be requested.
+The `kid` property can be any string and is only required if the tool offers a JWKS endpoint from which platforms can retrieve the tool's public key.  The private key may be set by reference to a value defined elsewhere; it is important to keep this value secure.  The `requiredScopes` is an array of all the scopes used by the tool so that access token requests can be approproately scoped.  If left empty, only the scope of the service being used will be requested, so if another service is used later, another access token will have to be requested.  When makign service requests via the methods built into this ibrary, the `platform` property of the default tool will automatically be set to the platform corresponding to the object for which the service request is being made.  But when using a service class directly be sure to set the `platform` property before making the call; for example:
 
-Platforms may either be provided with the tool's public key or a JSON Web Key endpoint can be added to the tool - see the `jwks.php` file in the [sample Rating application](https://github.com/celtic-project/Rating-PHP) for example code which implements this functionality.
+```
+LTI\Tool::$defaultTool->platform = $platform;
+```
+
+Platforms may either be provided with the tool's public key or a JSON Web Key endpoint can be added to the tool - see the `jwks.php` file in the [sample Rating application](https://github.com/celtic-project/Rating-PHP) for sample code which implements this functionality.
 
 ### Access tokens
 
