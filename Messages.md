@@ -1,4 +1,4 @@
-The class library provides support for the following services:
+The class library provides support for the following messages:
 
 * `basic-lti-launch-request`/`LtiResourceLinkRequest` - standard launch request
 * `ContentItemSelectionRequest`/`LtiDeepLinkingRequest` - deep linking (fka content-item selection) request
@@ -6,6 +6,8 @@ The class library provides support for the following services:
 * `ToolProxyRegistrationRequest` - LTI 2 tool proxy registration request
 * `DashboardRequest` - an unofficial extension for handling portal-type content
 * `ConfigureLaunchRequest` - an unoffcial extension for configuration requests
+
+It also supports LTI 1.3 dynamic registration request messages received from a platform.
 
 A common process for handling messages by a tool is implemented via the `handleRequest` method.  A similar method is provided for platforms.
 
@@ -121,7 +123,7 @@ class MyApp extends LTI\Tool {
 
     function onRegister() {
 
-      // Insert code here to handle incoming registration requests - use the user
+      // Insert code here to handle incoming LTI 2 registration requests - use the user
       // property to access the current user.
 
     }
@@ -140,6 +142,8 @@ class MyApp extends LTI\Tool {
 $tool = new MyApp($dataConnector);
 $tool->handleRequest();
 ```
+
+The dynamic registration of an LTI 1.3 tool by a Moodle platform is supported by the `onRegistration` method.  A simple implementation of this method is included in the library but can be overridden by a tool to use a bespoke user interface (see the [sample Rating application](https://github.com/celtic-project/Rating-PHP) application for an example).  The default implementation will process the request and display a result page; no user interaction is supported except for closing the result page.  The implementation in the *Rating* application provides a basic user interface comprising a `Continue` button to initiate the registration process, as well as options for automatically enabling the newly configured platform and limiting the period of time for which the platform is enabled.  This illustrates how the standard process can be adapted to meet specific requirements.
 
 The `onDashboard` and `onConfigure` methods are provided to handle the unofficial `DashboardRequest` and `ConfigureLaunchRequest` message types.
 
