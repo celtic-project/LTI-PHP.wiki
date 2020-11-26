@@ -242,6 +242,10 @@ $tool = new MyApp($dataConnector);
 $tool->rsaKey = PRIVATE_KEY;
 ```
 
+#### Dynamic registration
+
+Moodle 3.10 introduced a mechnism for dynamically registering an LTI 1.3 tool in its platform.  This is supported via the `onRegistration` method of the Tool class; see the [[Messages]] page for more information.  This allows a tool to automatically create a platform definition based on details it provides during this process.
+
 ### Supporting all versions of LTI
 
 A platform may be defined which supports all versions of LTI by combining the above examples to record both sets of details.  **It is important that, when unused, the Platform ID, Client ID and Deployment ID properties are set to a value of `null` (the default) rather than an empty string to ensure that unique database constraints are not violated.**
