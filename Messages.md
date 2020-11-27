@@ -143,7 +143,34 @@ $tool = new MyApp($dataConnector);
 $tool->handleRequest();
 ```
 
-The dynamic registration of an LTI 1.3 tool by a Moodle platform is supported by the `onRegistration` method.  A simple implementation of this method is included in the library but can be overridden by a tool to use a bespoke user interface (see the [sample Rating application](https://github.com/celtic-project/Rating-PHP) application for an example).  The default implementation will process the request and display a result page; no user interaction is supported except for closing the result page.  The implementation in the *Rating* application provides a basic user interface comprising a `Continue` button to initiate the registration process, as well as options for automatically enabling the newly configured platform and limiting the period of time for which the platform is enabled.  This illustrates how the standard process can be adapted to meet specific requirements.
+The dynamic registration of an LTI 1.3 tool by a Moodle platform is supported by the `onRegistration` method.  A simple implementation of this method is included in the library but can be overridden by a tool to use a bespoke user interface (see the [sample Rating application](https://github.com/celtic-project/Rating-PHP) application for an example).  The default implementation will process the request and display a result page; no user interaction is supported except for closing the result page which is displayed within the platform.  The implementation in the *Rating* application provides a basic user interface comprising a `Continue` button to initiate the registration process, as well as options for automatically enabling the newly configured platform and limiting the period of time for which the platform is enabled.  This illustrates how the standard process can be adapted to meet specific requirements:
+
+```
+public function doRegistration()
+{
+    $platformConfig = $this->getPlatformConfiguration();
+    if ($this->ok) {
+        $toolConfig = $this->getConfiguration($platformConfig);
+        error_log(var_export(json_encode($toolConfig, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES), true));
+        $registrationConfig = $this->sendRegistration($platformConfig, $toolConfig);
+        if ($this->ok) {
+            $platform = $this->getPlatformToRegister($platformConfig, $registrationConfig, false);
+            if (defined('AUTO_ENABLE') && AUTO_ENABLE) {
+                $platform->enabled = true;
+            }
+            if (defined('ENABLE_FOR_DAYS') && (ENABLE_FOR_DAYS > 0)) {
+                $now = time();
+                $platform->enableFrom = $now;
+                $platform->enableUntil = $now + (ENABLE_FOR_DAYS * 24 * 60 * 60);
+            }
+            $this->ok = $platform->save();
+            if (!$this->ok) {
+                $this->reason = 'Sorry, an error occurred when saving the platform details.';
+            }
+        }
+    }
+}
+```
 
 The `onDashboard` and `onConfigure` methods are provided to handle the unofficial `DashboardRequest` and `ConfigureLaunchRequest` message types.
 

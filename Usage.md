@@ -162,11 +162,11 @@ $dataConnector = DataConnector\DataConnector::getDataConnector($db);
 
 Bespoke connectors can be created by writing a sub-class of the `DataConnector\DataConnector` class.  This allows the data for the different LTI classes to be held in tables of your own design; those classes which are not required by your application can be ignored (just using the default method definition which assumes no data persistence).
 
-## Initializing a platform
+## Initialising a platform
 
 ### LTI 1.0/1.1/1.2/2.0
 
-When a launch request is received by a tool it will be validated with the shared secret associated with the consumer key. The default data structure uses the `lti2_consumer` table to record details of platforms.  A record may be initialized in this table for an LTI 1.0/1.1/1.2 platform as follows (records for LTI 2 platforms will be created as part of the registration process):
+When a launch request is received by a tool it will be validated with the shared secret associated with the consumer key. The default data structure uses the `lti2_consumer` table to record details of platforms.  A record may be initialised in this table for an LTI 1.0/1.1/1.2 platform as follows (records for LTI 2 platforms will be created as part of the registration process):
 
 ```
 use ceLTIc\LTI;
@@ -201,15 +201,93 @@ $platform->save();
 
 The `rsaKey` property is used to record a platform's public key; this may be specified in either PEM format or JSON format (as returned from a JWKS endpoint).  It is not required if a `jku` property value is available, although the library does not currently cache public keys retrieved from such an endpoint so there is a performance gain from recording the public key in the platform's record.  If a signature verification fails when using the public key specified and a JKU endpoint is also defined, then a second verification will be attempted using the public key retrieved from this endpoint.  Thus, the verification should not fail when a key is changed; the system will fallback to retrieving the new one.  The failure of the verification with the public key will be reported as an error, so if you have error-level logging enabled, you can check your log files for reports of outdated keys.
 
+### Supporting all versions of LTI
+
+A platform may be defined which supports all versions of LTI by combining the above examples to record both sets of details.  **It is important that, when unused, the Platform ID, Client ID and Deployment ID properties are set to a value of `null` (the default) rather than an empty string to ensure that unique database constraints are not violated.**
+
+## Initialising a tool
+
+### LTI 1.0/1.1/1.2
+
+No initialisation is required for tools when using LTI 1.0, 1.1 or 1.2, apart from defining the callback methods for handling the messages to be supported (see the [[Messages]] section for more details).
+
+### LTI 2
+
+LTI 2 involves a registration process during which the tool must provide a description of itself in a *Tool Proxy* document.  This document is generated automatically from the tool definition and so it must be configured with the required information.  This example is an extract from the [sample Rating application](https://github.com/celtic-project/Rating-PHP):
+
+```
+class RatingTool extends LTI\Tool
+{
+
+    function __construct($dataConnector)
+    {
+        parent::__construct($dataConnector);
+
+        $this->baseUrl = getAppUrl();
+
+        $this->vendor = new Profile\Item('celtic', 'ceLTIc Project', 'ceLTIc Project', 'https://www.celtic-project.org/');
+        $this->product = new Profile\Item('d751f24f-140e-470f-944c-2d92b114db40', 'Rating',
+            'Sample LTI tool to create lists of items to be rated.', 'http://www.spvsoftwareproducts.com/php/rating/', VERSION);
+
+        $requiredMessages = array(new Profile\Message('basic-lti-launch-request', 'connect.php', array('User.id', 'Membership.role')));
+        $optionalMessages = array(new Profile\Message('ContentItemSelectionRequest', 'connect.php',
+                array('User.id', 'Membership.role')),
+            new Profile\Message('DashboardRequest', 'connect.php', array('User.id'))
+        );
+
+        $this->resourceHandlers[] = new Profile\ResourceHandler(
+            new Profile\Item('rating', 'Rating app', 'An example tool which generates lists of items for rating.'),
+            'images/icon50.png', $requiredMessages, $optionalMessages);
+
+        $this->requiredServices[] = new Profile\ServiceDefinition(array('application/vnd.ims.lti.v2.toolproxy+json'), array('POST'));
+    }
+...
+```
+
+It includes details of the:
+
+* vendor
+* product
+* a resource handler for each tool comprising:
+  * messages supported (see below):
+    * tool details including its name and a path to an icon
+    * LTI messages required by the tool
+    * LTI messages which are optional (ones which are supported but are not required for the operation of the tool)
+* services used (see below):
+  * services required by the tool(s)
+  * optional services (ones which would be used if available but are not essential for the operation of the tool)
+
+A message definition includes:
+
+* LTI message type
+* path to which the message should be sent by the platform
+* an array of capabilities required
+* custom parameters to be included with the message:
+  * variable parameters (ones where the value of the parameter is the name of a custom substitution variable)
+  * fixed parameters (ones where the value of the parameter is a constant)
+
+A service definition includes:
+
+* the media type of the service
+* the HTTP methods supported/used
+
+All paths are relative to the `baseUrl`.
+
+### LTI 1.3
+
 The tool should be initialised with its private key for use with signing service requests of return messages to the platform.  The private key must be kept secure; for the sake of this example, a PHP named constant is used; for example:
 
 ```
+define('SIGNATURE_METHOD', 'RS256');
+define('KID', '');  // A random string to identify the key value
 define('PRIVATE_KEY',  <<< EOD
 -----BEGIN RSA PRIVATE KEY-----
 [Insert private key here]
 -----END RSA PRIVATE KEY-----
 EOD;
 ```
+
+Multiple private keys will need to be defined if more than one signature method is to be supported.
 
 The tool can be initialised in its `__construct` method, for example:
 
@@ -221,7 +299,16 @@ class MyApp extends LTI\Tool {
     function __construct($dataConnector)
     {
         parent::__construct($dataConnector);
+
+        $this->signatureMethod = SIGNATURE_METHOD;
+        $this->jku = 'https://example.tool.com/jwks.php';
+        $this->kid = KID;
         $this->rsaKey = PRIVATE_KEY;
+        $this->requiredScopes = array(
+            LTI\Service\LineItem::$SCOPE,
+            LTI\Service\Score::$SCOPE,
+            LTI\Service\Membership::$SCOPE
+        );
     }
 ...
 }
@@ -239,16 +326,35 @@ class MyApp extends LTI\Tool {
 }
 
 $tool = new MyApp($dataConnector);
+$ool->signatureMethod = SIGNATURE_METHOD;
+$tool->jku = 'https://example.tool.com/jwks.php';
+$tool->kid = KID;
 $tool->rsaKey = PRIVATE_KEY;
+$tool->requiredScopes = array(
+    LTI\Service\LineItem::$SCOPE,
+    LTI\Service\Score::$SCOPE,
+    LTI\Service\Membership::$SCOPE
+);
 ```
 
-#### Dynamic registration
+## Dynamic registration
 
-Moodle 3.10 introduced a mechnism for dynamically registering an LTI 1.3 tool in its platform.  This is supported via the `onRegistration` method of the Tool class; see the [[Messages]] page for more information.  This allows a tool to automatically create a platform definition based on details it provides during this process.
+Moodle 3.10 introduced a mechanism for dynamically registering an LTI 1.3 tool in its platform.  This is supported via the `onRegistration` method of the Tool class; see the [[Messages]] page for more information.  This allows a tool to automatically create a platform definition based on details it provides during this process.  The configuration information passed to the platform during this process is taken from the tool's initialisation data as used for LTI 2 configurations (see above).  Specifically, a tool must be defined with the following details:
 
-### Supporting all versions of LTI
+* baseUrl
+* product:
+  * name
+  * description
+* resource handler:
+  * message:
+    * type
+    * path
+    * capabilities (optional)
+    * custom parameters (optional)
+  * icon (optional)
+* required service scopes (may be empty)  
 
-A platform may be defined which supports all versions of LTI by combining the above examples to record both sets of details.  **It is important that, when unused, the Platform ID, Client ID and Deployment ID properties are set to a value of `null` (the default) rather than an empty string to ensure that unique database constraints are not violated.**
+Note that messages can be defined using the pre LTI 1.3 message types to allow compatibility with earlier versions of LTI, they will be automatically translated to their new type as required.
 
 ## Protecting a consumer key
 
