@@ -8,7 +8,7 @@ The library acts as an interface between the two systems to be connected using L
 
 But a bespoke data connector can be defined to handle other forms of storage or to accommodate different database structures.
 
-The handling of LTI [[messages|Messages]] and [[service requests|Services]] are covered in separate sections.
+The handling of LTI [[messages|Messages]] and [[service requests|Services]] are covered in separate sections.  Whilst originally written for use by Tools, the library has been extended to provide support for Platforms.
 
 ## Library class definitions
 
@@ -80,7 +80,7 @@ $db = oci_connect($dbSchema, $dbUser, $dbPassword);
 $dataConnector = DataConnector\DataConnector::getDataConnector($db, 'app1_', 'oci');
 ```
 
-(This has been tested with Oracle 12.2.)
+(This has been tested with Oracle 18.0.)
 
 ### PostgreSQL database
 
@@ -144,7 +144,7 @@ $db = new PDO("oci:dbname={$dbSchema}", $dbUser, $dbPassword);
 $dataConnector = DataConnector\DataConnector::getDataConnector($db);
 ```
 
-(This has been tested with Oracle 12.2.)
+(This has been tested with Oracle 18.0.)
 
 #### PostgreSQL
 

@@ -1,11 +1,16 @@
-The class library provides support for the following messages:
+The class library provides support for the following messages sent by platforms to tools:
 
 * `basic-lti-launch-request`/`LtiResourceLinkRequest` - standard launch request
 * `ContentItemSelectionRequest`/`LtiDeepLinkingRequest` - deep linking (fka content-item selection) request
-* `ContentItemSelection`/`LtiDeepLinkingResponse` - deep linking (fka content-item) response
 * `ToolProxyRegistrationRequest` - LTI 2 tool proxy registration request
 * `DashboardRequest` - an unofficial extension for handling portal-type content
 * `ConfigureLaunchRequest` - an unoffcial extension for configuration requests
+* *Authentication request* - the mechanism used in LTI 1.3 to confirm that a message should be sent by a platform
+
+and the following messages sent by tools to platforms:
+
+* `ContentItemSelection`/`LtiDeepLinkingResponse` - deep linking (fka content-item) response
+* *Initiate login request* - the mechanism used in LTI 1.3 for establishing a message sequence
 
 It also supports LTI 1.3 dynamic registration request messages received from a platform.
 
@@ -249,27 +254,146 @@ One of the differences in handling a content-item/deep linking message request i
 
 The `$_SESSION['resource_id']` variable contains a GUID generated on launch; this is used as the placeholder until the first launch of this item is performed and the validation of the request will automatically replace this resource link ID with the one passed in the launch parameters.
 
-## Usage as a platform
+## Communicating from a platform to a tool
 
-The library can also be used by a platform as well as a tool.  For example, a platform may need to verify a return message from a deep linking (content-item) workflow.  Since LTI 1.3 uses asymmetric keys for signing and verifiying messages and service requests, a tool object must be initialised with its public key.  This is not required for earlier versions of LTI as the same consumer key and secret is used by both parties.
+The library can also be used by a platform as well as a tool.
+
+### Initialising the platform and tool
+
+Since in this use case the library is being used in the implementation of a platform, the platform object is likely to be initialised with constant values as illustrated in the following examples.
+
+#### LTI 1.0/1.1/1.2/2.0
 
 ```
-use ceLTIc\LTI\Tool;
-
-$tool = new MyApp(null);
-$tool->rsaKey = $toolPublicKey;  // Not required if a JKU is set
-$tool->jku = 'https://tool.com/jwks';
-Tool::$defaultTool = $tool;
-
-$platform = Platform::fromConsumerKey($consumerKey, null);
+$platform = new Platform();
+$platform->setKey($consumerKey);
 $platform->secret = $sharedSecret;
+$platform->signatureMethod = 'HMAC-SHA1';
+```
+
+#### LTI 1.3
+
+```
+$platform = new Platform();
 $platform->platformId = $platformId;
 $platform->clientId = $clientId;
 $platform->deploymentId = $deploymentId;
-$platform->signatureMethod = 'RSA256';
 $platform->rsaKey = $platformPrivateKey;
+$platform->signatureMethod = 'RS256';
+```
 
+A platform may connect to many different tools; when using the default data connector objects a tool may be uniquely identified its record ID; for example:
+
+```
+$tool = new Tool($dataConnector);
+$tool->setKey($consumerKey);
+$tool->secret = $sharedSecret;
+$tool->messageUrl = 'https://tool.com/lti';
+$tool->inititiateLoginUrl = 'https://tool.com/oidc';
+$tool->rsaKey = $toolPublicKey;  // Or set a JKWS endpoint
+$tool->jku = 'https://tool.com/jwks';
+$tool->save();
+$toolId = $tool->getRecordId();
+```
+
+Additional properties can added to a tool or platform as settings (see the `getSetting` and `setSetting` methods).  In this way they their values will be saved with the object.  If you wish to extend the class and add new properties, the their values can be saved and retreived from the settings by overriding the `fixPlatformSettings` and `fixToolSettings` methods of your data connector.  For example:
+
+```
+use ceLTIc\LTI;
+
+class APlatform extends LTI\Platform {
+
+    public $code = null;
+
+    public function __construct($dataConnector = null) {
+        parent::__construct($dataConnector);
+        $this->code = DEFAULT_CODE;
+    }
+
+}
+
+class MyDataConnector extends LTI\DataConnector\DataConnector_mysqli {
+
+    protected function fixPlatformSettings($platform, $isSave) {
+        parent::fixPlatformSettings($tool, $isSave);
+        if (!$isSave) {
+            $platform->code = $platform->getSetting('__code');
+            $platform->setSetting('__code');
+        } else {
+            $platform->setSetting('__code', $platform->code);
+        }
+    }
+
+}
+```
+
+By convention, additional properties are given setting names with a prefix of a double underscore (`__`) to avoid any name clashing with normal settings and those added by the library (which are given a single underscore prefix).
+
+### Sending Messages
+
+All messages comprise a signed set of parameters.  The preparation of the parameters to be sent is outside the scope of this library, but the signing and sending of the message can be achieved as follows:
+
+```
+// Initialise message parameters to be sent; for example:
+$messageParameters['user_id'] = $user->id;
+$messageParameters['lis_person_name_full'] = $user->name;
+$messageParameters['tool_consumer_instance_name'] = 'The University of Testing';
+...
+
+// Initialise the tool and platform (see above)
+$tool = Tool::fromRecordId($toolId, $dataConnector);
+Tool::$defaultTool = $tool;
+
+$html = $platform->sendMessage($tool->messageUrl, 'basic-lti-launch-request', $messageParameters);
+echo $html;
+```
+
+Note that the message parameters can be defined in the same way, regardless of which version is being used to make the connection.  The HTML returned by the `sendMessage` method will be an auto-submitted form containing the message parameters and signature.  The `lti_version` and `lti_message_type` parameters are added automatically.  In the case of an lTI 1.3 connection, the form will represent an initiate login request; the message parameters are, by default, saved in the user's PHP session pending the authentication request from the tool.  This behaviour can be modified by overriding the `onInitiateLogin` and `onAuthenticate` methods; for example, a WordPress implementation could save the data as user options:
+
+```
+...
+
+protected function onInitiateLogin(&$url, &$loginHint, &$ltiMessageHint, $params)
+{
+    $user = wp_get_current_user();
+    $data = array(
+        'login_hint' => $loginHint,
+        'lti_message_hint' => $ltiMessageHint,
+        'params' => $params
+    );
+    update_user_option($user->ID, 'lti-connect-login', $data);  // Save data
+}
+
+protected function onAuthenticate()
+{
+    $user = wp_get_current_user();
+    $login = get_user_option('lti-connect-login');  // Retrieve saved data
+    update_user_option($user->ID, 'lti-connect-login', null);  // Delete user option
+    $parameters = Util::getRequestParameters();
+    if ($parameters['login_hint'] !== $login['login_hint'] ||
+        (isset($login['lti_message_hint']) && (!isset($parameters['lti_message_hint']) || ($parameters['lti_message_hint'] !== $login['lti_message_hint'])))) {
+        $this->ok = false;
+        $this->messageParameters['error'] = 'access_denied';
+    } else {
+        $this->messageParameters = $login['params'];
+    }
+}
+
+...
+```
+
+Note that the `onInitiateLogin` method allows the values of the message URL, login hint and LTI message hint parameters to be overridden if required.
+
+### Receiving messages
+
+When a platform received a message from a tool, such as in the completion of a deep linking (content-item) workflow, it must verify its authenticity by checking the signature.  This will automatically use the consumer key and shared secret or, for LTI 1.3 connections, the tool's public key (or JWKS endpoint).
+
+```
+Tool::$defaultTool = $tool;
 $platform->handleRequest();
+if ($platform->ok) {
+  ...
+}
 ```
 
 Note that it is not necessary to set the `platform` property of the tool object as the platform is controlling the process and it will automatically access the `Tool::$defaultTool` object for any tool properties required.

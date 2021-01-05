@@ -73,12 +73,16 @@ The library uses a set of database files to record LTI-related data, including t
 The library supports the following databases as standard; follow the link for an SQL script to create
 the tables:
 
-* [MySQL](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti4-tables-mysql.sql)
-* [SQL server](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti4-tables-mssql.sql)
-* [Oracle](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti4-tables-oracle.sql)
-* [PostgreSQL](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti4-tables-pgsql.sql)
+* *MySQL*: [Tool](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti4-tables-mysql.sql) or [Platform](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti4-platform-mysql.sql)
+* *SQL server*: [Tool](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti4-tables-mssql.sql) or [Platform](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti4-platform-mssql.sql)
+* *Oracle*: [Tool](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti4-tables-oracle.sql) or [Platform](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti4-platform-oracle.sql)
+* *PostgreSQL*: [Tool](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti4-tables-pgsql.sql) or [Platform](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti4-platform-pgsql.sql)
 
-The MySQL script is shown here as an example.
+Use the *Tool* link when adding the library to a tool; use the *Platform* link when your application is acting as a platform.
+
+The MySQL scripts are shown here by way of examples.
+
+*MySQL Tool:*
 
 ```
 CREATE TABLE lti2_consumer (
@@ -228,6 +232,34 @@ ALTER TABLE lti2_share_key
 
 ALTER TABLE lti2_share_key
   ADD INDEX lti2_share_key_resource_link_pk_IDX (resource_link_pk ASC);
+```
+
+*MySQL Platform:*
+
+```
+CREATE TABLE lti2_tool (
+  tool_pk int(11) NOT NULL AUTO_INCREMENT,
+  name varchar(50) NOT NULL,
+  consumer_key varchar(255) DEFAULT NULL,
+  secret varchar(1024) DEFAULT NULL,
+  message_url varchar(255) DEFAULT NULL,
+  initiate_login_url varchar(255) DEFAULT NULL,
+  redirection_uris text DEFAULT NULL,
+  public_key text DEFAULT NULL,
+  lti_version varchar(10) DEFAULT NULL,
+  signature_method varchar(15) DEFAULT NULL,
+  settings text DEFAULT NULL,
+  enabled tinyint(1) NOT NULL,
+  enable_from datetime DEFAULT NULL,
+  enable_until datetime DEFAULT NULL,
+  last_access date DEFAULT NULL,
+  created datetime NOT NULL,
+  updated datetime NOT NULL,
+  PRIMARY KEY (tool_pk)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+ALTER TABLE lti2_tool
+  ADD UNIQUE INDEX lti2_tool_initiate_login_url_UNIQUE (initiate_login_url ASC);
 ```
 
 ## Updating from version 3

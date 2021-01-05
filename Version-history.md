@@ -15,3 +15,4 @@ This library is based on the [PHP LTI Tool Provider classes](http://www.spvsoftw
 | 4.1.0   | 26-Sep-20 | Improved handling or credentials, especially for messages being sent to a platform<br>Improved mapping of content-item (deep linking) messages between LTI versions<br>Added a client for the Web Token JWT Framework library<br>More lenient treatment of messages which do not fully comply with the LTI specification<br>Added support for the `resultData` Outcomes extension<br>Added experimental support for encrypting the content of JWTs |
 | 4.2.0   | 26-Nov-20 | Miscellaneous bug fixes and code tidying<br>Added support for the LTI 1.3 dynamic registration process available in Moodle 3.10+ |
 | 4.2.1   |  4-Jan-21 | Add support for Sakai memberships extension service<br>Miscellaneous bug fixes and code tidying |
+| 4.3.0   |  5-Jan-21 | Enhanced support for use by Platforms |
