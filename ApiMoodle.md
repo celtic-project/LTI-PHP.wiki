@@ -67,7 +67,7 @@ The role assigned to the `My LTI Tool` user must have the following capabilities
 * `moodle/site:accessallgroups`
 * `moodle/site:viewfullnames`
 
-This will mean that the access token generated can access all courses in the Moodle instance.  If it is preferred to limit this, then do **not** assign the `moodle/course:view` capability to the WebPA user, but enrol them in each course for which you wish to give tool access.
+This will mean that the access token generated can access all courses in the Moodle instance.  If it is preferred to limit this, then do **not** assign the `moodle/course:view` capability to the `My LTI Tool` user, but enrol them in each course for which you wish to give tool access.
 
 The `My LTI Tool` external service must have the `Enabled` and `Authorised users only` boxes checked and have the
 following functions added:
