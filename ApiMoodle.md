@@ -2,11 +2,12 @@
 
 The following API hooks are supported for Moodle instances:
 
+* Course Groups service
 * Membership service (including group information)
   * Resource link level
   * Context level
 
-The implementation is more equivalent to the unofficial Memberships service extension which includes support for
+The implementation of the Membership service is more equivalent to the unofficial Memberships service extension which includes support for
 passing group membership data as well as enrolments.
 
 The hooks should be registered as follows:
@@ -16,6 +17,7 @@ use ceLTIc\LTI\ApiHook\ApiHook;
 use ceLTIc\LTI\Context;
 use ceLTIc\LTI\ResourceLink;
 
+Context::registerApiHook(ApiHook::$GROUPS_SERVICE_HOOK, 'moodle', 'ceLTIc\LTI\ApiHook\moodle\MoodleApiContext');
 Context::registerApiHook(ApiHook::$MEMBERSHIPS_SERVICE_HOOK, 'moodle', 'ceLTIc\LTI\ApiHook\moodle\MoodleApiContext');
 ResourceLink::registerApiHook(ApiHook::$MEMBERSHIPS_SERVICE_HOOK, 'moodle', 'ceLTIc\LTI\ApiHook\moodle\MoodleApiResourceLink');
 ```

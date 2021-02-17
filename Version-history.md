@@ -16,3 +16,5 @@ This library is based on the [PHP LTI Tool Provider classes](http://www.spvsoftw
 | 4.2.0   | 26-Nov-20 | Miscellaneous bug fixes and code tidying<br>Added support for the LTI 1.3 dynamic registration process available in Moodle 3.10+ |
 | 4.2.1   |  4-Jan-21 | Add support for Sakai memberships extension service<br>Miscellaneous bug fixes and code tidying |
 | 4.3.0   |  5-Jan-21 | Enhanced support for use by Platforms |
+| 4.3.1   | 16-Feb-21 | Add error messages for invalid JWT claims |
+| 4.4.0   | 17-Feb-21 | Add support for Course Groups service - see `Context->getGroups` and updated `Context->getMemberships` methods |
