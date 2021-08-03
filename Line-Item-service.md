@@ -1,4 +1,4 @@
-A platform can associates each LTI resource link with a single column (line item) in its gradebook.  The Basic Outcomes service introduced in LTI 1.1 interacts with this default column.  The Line Item service provides a tool with the ability to create additional columns in the platform's gradebook; these columns need not be associated with a resource link, just the context.
+A platform can associate each LTI resource link with a single column (line item) in its gradebook.  The Basic Outcomes service introduced in LTI 1.1 interacts with this default column.  The Line Item service provides a tool with the ability to create additional columns in the platform's gradebook; these columns need not be associated with a resource link, just the context.
 
 ## Service availability
 

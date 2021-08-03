@@ -3,7 +3,8 @@ The class library provides support for the following services:
 * [[Outcomes service]] (Basic Outcomes service in LTI 1.1 and the unofficial Outcomes extension service, as well as the Result and Score services included in the Assignment and Grade services specification)
 * [[Tool Settings service]] (including the unofficial Setting extension service)
 * [[Memberships service]]/Names and Role Provisioning services (including the unofficial Memberships extension service)
-* [[Line Item service]]/Line item service (including sending and receiving outcomes using the Result and Score services)
+* [[Line Item service]] (including sending and receiving outcomes using the Result and Score services)
+* [[Assessment Control service]] (included in the Proctoring Services specification)
 
 In order to submit a service request, the related object is required.  For example, the Outcomes service requires the related resource link instance.  If the service requests are to be made during a user's session, then retaining the primary key of the resource link (obtained from the `getRecordId()` method) in a session variable is recommended.  This would then allow the resource link instance to be opened as follows:
 

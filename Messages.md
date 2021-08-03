@@ -2,7 +2,10 @@ The class library provides support for the following messages sent by platforms 
 
 * `basic-lti-launch-request`/`LtiResourceLinkRequest` - standard launch request
 * `ContentItemSelectionRequest`/`LtiDeepLinkingRequest` - deep linking (fka content-item selection) request
+* `ContentItemUpdateRequest`/`LtiDeepLinkingUpdateRequest` - deep linking (fka content-item selection) request (note that this message is not formally part of the Deep Linking 2.0 specification but is included to enable equivalence between LTI 1.3 and earlier versions)
 * `ToolProxyRegistrationRequest` - LTI 2 tool proxy registration request
+* `LtiStartProctoring` - start a proctoring process
+* `LtiEndAssessment` - end a proctoring process
 * `DashboardRequest` - an unofficial extension for handling portal-type content
 * `ConfigureLaunchRequest` - an unoffcial extension for configuration requests
 * *Authentication request* - the mechanism used in LTI 1.3 to confirm that a message should be sent by a platform
@@ -10,6 +13,7 @@ The class library provides support for the following messages sent by platforms 
 and the following messages sent by tools to platforms:
 
 * `ContentItemSelection`/`LtiDeepLinkingResponse` - deep linking (fka content-item) response
+* `LtiStartAssessment` - start a proctored assessment
 * *Initiate login request* - the mechanism used in LTI 1.3 for establishing a message sequence
 
 It also supports LTI 1.3 dynamic registration request messages received from a platform.
