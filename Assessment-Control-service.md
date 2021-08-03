@@ -5,7 +5,7 @@ The Assessment Control service forms part of the Proctoring Services specificati
 The availability of the Assessment Control service can be checked using the `hasAssessmentControlService()` method; for example:
 
 ```
-if ($resourceLink->hasLineItemService()) {
+if ($resourceLink->hasAssessmentControlService()) {
     ...
 }
 ```
