@@ -31,7 +31,7 @@ $severity = 0.2;
 $acAction = new AssessmentControlAction($action, $date, $severity);
 $acAction->extraTime = 10;
 $acAction->code = 'N52';
-$acAction->message = 'Equipment failure outside candidate\\'s control';
+$acAction->message = 'Equipment failure outside candidate\'s control';
 ```
 
 ## Send action to Assessment Control services
