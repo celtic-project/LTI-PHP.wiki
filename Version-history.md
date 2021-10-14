@@ -20,3 +20,6 @@ This library is based on the [PHP LTI Tool Provider classes](http://www.spvsoftw
 | 4.4.0   | 17-Feb-21 | Add support for Course Groups service - see `Context->getGroups` and updated `Context->getMemberships` methods |
 | 4.4.1   | 26-Apr-21 | Update Content-item/Deep linking handling<br>Add callback option for messages sent to platforms<br>Add isLtiMessage function<br>Update MySQLi data connector to use bound parameters<br>Bug fixes: fix check for memberships; do not include target_link_uri claim for messages from tool; ensure JWT payload is an object |
 | 4.5.0   |  3-Aug-21 | Add support for ContentItemUpdateRequest message, LTI Assignment content item, and Proctoring services<br>Add logging for form submissions |
+| 4.5.1   |  27-Sep-21 | Add support for Course Groups service from ResourceLink object<br>Improve SQL error logging<br>Minor bug fixes |
+| 4.5.2   |  13-Oct-21 | Fix error in obtaining a platform's family code which can impact checks for API hooks |
+| 4.5.3   |  14-Oct-21 | Ignore additional query parameters in initiate login requests which use GET |
