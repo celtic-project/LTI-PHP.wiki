@@ -23,3 +23,4 @@ This library is based on the [PHP LTI Tool Provider classes](http://www.spvsoftw
 | 4.5.1   |  27-Sep-21 | Add support for Course Groups service from ResourceLink object<br>Improve SQL error logging<br>Minor bug fixes |
 | 4.5.2   |  13-Oct-21 | Fix error in obtaining a platform's family code which can impact checks for API hooks |
 | 4.5.3   |  14-Oct-21 | Ignore additional query parameters in initiate login requests which use GET |
+| 4.5.4   |  26-Oct-21 | Minor bug fixes |
