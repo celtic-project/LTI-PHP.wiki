@@ -2,7 +2,8 @@ The class library provides support for the following services:
 
 * [[Outcomes service]] (Basic Outcomes service in LTI 1.1 and the unofficial Outcomes extension service, as well as the Result and Score services included in the Assignment and Grade services specification)
 * [[Tool Settings service]] (including the unofficial Setting extension service)
-* [[Memberships service]]/Names and Role Provisioning services (including the unofficial Memberships extension service)
+* [[Memberships service]]/Names and Role Provisioning services (including the Course Groups service and the unofficial Memberships extension service)
+* [[Course Groups service]]
 * [[Line Item service]] (including sending and receiving outcomes using the Result and Score services)
 * [[Assessment Control service]] (included in the Proctoring Services specification)
 
@@ -19,7 +20,47 @@ $platform = LTI\Platform::fromPlatformId($_SESSION['platform_pk'], $dataConnecto
 $resourceLink = LTI\ResourceLink::fromPlatform($platform, $resourceLinkId);
 ```
 
-Context objects can be initialised in a similar manner.
+Context objects can be initialised in a similar manner if a context ID was passed by the platform:
+
+```
+$context = LTI\Context::fromRecordId($_SESSION['context_pk'], $dataConnector);
+```
+
+or
+
+```
+$context = LTI\Context::fromPlatform($platform, $contextId);
+```
+
+## Paging Mode
+
+When services are called via methods provided in other classes (such as `Context` or `ResourceLink`) all elements will be returned.  Setting a `limit` means that these methods may make multiple requests to do so, and not that only a single page will be returned.  If you wish to manage service requests on a page-by-page basis then the service should be called directly with the `pageMode` property set to `true`.  For example:
+
+```
+use ceLTIc\LTI\Service;
+
+$url = $context->getSetting('custom_context_memberships_v2_url');
+$format = Service\Membership::MEDIA_TYPE_MEMBERSHIPS_NRPS;
+$limit = 50;
+$pagingMode = true;
+
+$membershipService = new Service\Membership($context, $url, $format, $limit, $pagingMode);
+$users = $membershipService->get();
+```
+
+Since the `pagingMode` was set to `true`, the `$users` array will contain the first 50 users from the platform rather than the entire set.  Any remaining users can be retreived by sending requests to the `next` relative link included in each response.  For example:
+
+```
+$httpMessage = $membershipService->getHttpMessage();
+while ($httpMessage->hasRelativeLink('next'));
+  $url = $httpMessage->getRelativeLink('next');
+  $membershipService = new Service\Membership($context, $url, $format, null, $pagingMode);
+  $users = $membershipService->get();
+  /*
+    Process next page of users here
+  */
+}
+```
 
 ## LTI 1.3
 

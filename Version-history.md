@@ -9,7 +9,7 @@ This library is based on the [PHP LTI Tool Provider classes](http://www.spvsoftw
 | 3.2.1   | 11-Jun-20 | Improved logging options<br>Fix processing of share keys<br>Other minor bug fixes |
 | 3.3.0   | 25-Jun-20 | Added support for Line Item service<br>Enhancements to ApiHook classes<br>Other minor bug fixes |
 | 4.0.0   | 26-Jun-20 | Add support for LTI 1.3<br>Switch to new LTI terminology of *Platform* and *Tool*<br>Remove support for consumer keys longer than 255 characters |
-| 4.0.1   | 3-Jul-20  | Miscellaneous bug fixes |
+| 4.0.1   |  3-Jul-20 | Miscellaneous bug fixes |
 | 4.0.2   | 22-Jul-20 | Fixed bug with login initiation requests using HTTP GET<br>Correct date format used in data connector for MS SQL Server<br>Try retreiving public key from URL if stored value fails<br>Save LTI user ID for all learners<br>Leeway used when checking timestamps in JWTs is now configurable<br>Tries to request access token with single scope if request for multiple scopes is declined<br>Update isAdmin check for LTI 1.3 format<br>Other minor bug fixes and general code tidy |
 | 4.0.3   | 17-Aug-20 | Improved handling of service requests, espcially for older LTI services when using the new security model<br>Corrected the mapping of the LIS sourcedid parameters in a JWT |
 | 4.1.0   | 26-Sep-20 | Improved handling or credentials, especially for messages being sent to a platform<br>Improved mapping of content-item (deep linking) messages between LTI versions<br>Added a client for the Web Token JWT Framework library<br>More lenient treatment of messages which do not fully comply with the LTI specification<br>Added support for the `resultData` Outcomes extension<br>Added experimental support for encrypting the content of JWTs |
@@ -20,7 +20,8 @@ This library is based on the [PHP LTI Tool Provider classes](http://www.spvsoftw
 | 4.4.0   | 17-Feb-21 | Add support for Course Groups service - see `Context->getGroups` and updated `Context->getMemberships` methods |
 | 4.4.1   | 26-Apr-21 | Update Content-item/Deep linking handling<br>Add callback option for messages sent to platforms<br>Add isLtiMessage function<br>Update MySQLi data connector to use bound parameters<br>Bug fixes: fix check for memberships; do not include target_link_uri claim for messages from tool; ensure JWT payload is an object |
 | 4.5.0   |  3-Aug-21 | Add support for ContentItemUpdateRequest message, LTI Assignment content item, and Proctoring services<br>Add logging for form submissions |
-| 4.5.1   |  27-Sep-21 | Add support for Course Groups service from ResourceLink object<br>Improve SQL error logging<br>Minor bug fixes |
-| 4.5.2   |  13-Oct-21 | Fix error in obtaining a platform's family code which can impact checks for API hooks |
-| 4.5.3   |  14-Oct-21 | Ignore additional query parameters in initiate login requests which use GET |
-| 4.5.4   |  26-Oct-21 | Minor bug fixes |
+| 4.5.1   | 27-Sep-21 | Add support for Course Groups service from ResourceLink object<br>Improve SQL error logging<br>Minor bug fixes |
+| 4.5.2   | 13-Oct-21 | Fix error in obtaining a platform's family code which can impact checks for API hooks |
+| 4.5.3   | 14-Oct-21 | Ignore additional query parameters in initiate login requests which use GET |
+| 4.5.4   | 26-Oct-21 | Minor bug fixes |
+| 4.6.0   |  3-Dec-21 | Add support for making service requests for single pages with access to relative links included in the response<br>Fix issue when platforms enforce a page limit when none has been requested<br>Improve support for Course Groups service (order of parameters to `Service\Groups->get` method changed)<br>Add support for obsolete link-level membership service endpoint<br>Improved error logging for OAuth-signed messages<br>Constructor for `DataConnector` class has been changed to protected - always use its static `getDataConnector` method instead |
