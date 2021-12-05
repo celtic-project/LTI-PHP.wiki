@@ -2,7 +2,7 @@ The class library provides support for the following services:
 
 * [[Outcomes|Outcomes service]] (Basic Outcomes service in LTI 1.1 and the unofficial Outcomes extension service, as well as the Result and Score services included in the Assignment and Grade services specification)
 * [[Tool Settings|Tool Settings service]] (including the unofficial Setting extension service)
-* [[Memberships|Memberships service]]/Names and Role Provisioning services (including the Course Groups service and the unofficial Memberships extension service)
+* [[Memberships/Names and Role Provisioning|Memberships service]] services (including the Course Groups service and the unofficial Memberships extension service)
 * [[Course Groups|Course Groups service]]
 * [[Line Item|Line Item service]] (including sending and receiving outcomes using the Result and Score services)
 * [[Assessment Control|Assessment Control service]] (included in the Proctoring Services specification)
