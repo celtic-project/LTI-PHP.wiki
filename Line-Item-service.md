@@ -62,7 +62,8 @@ Or to limit the list to those which have a `resourceId` value of `res123` and a 
 $lineItems = $context->getLineItems('res123', 'xyz');
 ```
 
-If the context might have a large number of columns for the tool, you may wish to split the request into a number of smaller requests but specifying a limit to the number of columns which the platform's response should contain:
+Since no limit was specified the service default (initialised to unlimited) will be applied to limit the size of responses sent by the platform.  The can be changed by either changing the value of the
+`Service\LineItem::$defaultLimit` property, or by passing a limit parameter to the method call; for example:
 
 ```
 $lineItems = $context->getLineItems(null, null, 50);
@@ -127,7 +128,20 @@ Each line item may contain an outcome for each user.  An array of the current ou
 $outcomes = $lineItem->getOutcomes();
 ```
 
-The outcome for a user can be obtained from the platform as follows:
+Since no limit was specified the service default (initialised to 500) will be applied to limit the size of responses sent by the platform.  This can be changed by either changing the value of the
+`Service\Result::$defaultLimit` property, or by passing a limit parameter to the method call (use a value of `0` for unlimited); for example:
+
+```
+$outcomes = $lineItem->getOutcomes(50);
+```
+
+If a default line item endpoint was passed by the platform (using a custom parameter named `lineitem_url`), its associated outcomes can be retrieved from the resource link object; for example:
+
+```
+$outcomes = $resourceLink->getOutcomes(50);
+```
+
+The outcome for a specific user can be obtained from the platform as follows:
 
 ```
 use ceLTIc\LTI;

@@ -34,7 +34,20 @@ $context = LTI\Context::fromPlatform($platform, $contextId);
 
 ## Paging Mode
 
-When services are called via methods provided in other classes (such as `Context` or `ResourceLink`) all elements will be returned.  Setting a `limit` means that these methods may make multiple requests to do so, and not that only a single page will be returned.  If you wish to manage service requests on a page-by-page basis then the service should be called directly with the `pageMode` property set to `true`.  For example:
+When services are called via methods provided in other classes (such as `Context` or `ResourceLink`) all elements will be returned.  However, requests made to the platform may be limited to responses of a specified size by
+setting the `$defaultLimit` static property of the class in advance.  For example, the following code requests that a platform include no more than 50 users in each response:
+
+```
+use ceLTIc\LTI\Service;
+
+$url = $context->getSetting('custom_context_memberships_v2_url');
+Service\Membership::$defaultLimit = 50;
+$users = $context->getMemberships();
+```
+
+Setting a `limit` means that these methods may make multiple requests to do so, and not that only a single page will be returned.  
+
+If you wish to manage service requests on a page-by-page basis then the service should be called directly with the `pageMode` property set to `true`.  For example:
 
 ```
 use ceLTIc\LTI\Service;
@@ -51,15 +64,18 @@ $users = $membershipService->get();
 Since the `pagingMode` was set to `true`, the `$users` array will contain the first 50 users from the platform rather than the entire set.  Any remaining users can be retreived by sending requests to the `next` relative link included in each response.  For example:
 
 ```
-$httpMessage = $membershipService->getHttpMessage();
-while ($httpMessage->hasRelativeLink('next'));
-  $url = $httpMessage->getRelativeLink('next');
-  $membershipService = new Service\Membership($context, $url, $format, null, $pagingMode);
+$url = $context->getSetting('custom_context_memberships_v2_url');
+$format = Service\Membership::MEDIA_TYPE_MEMBERSHIPS_NRPS;
+do {
+  $membershipService = new Service\Membership($context, $url, $format, $limit, true);
+  $httpMessage = $membershipService->getHttpMessage();
   $users = $membershipService->get();
   /*
     Process next page of users here
   */
-}
+  $url = $httpMessage->getRelativeLink('next');
+  $limit = null;
+} while ($url);
 ```
 
 ## LTI 1.3

@@ -23,13 +23,20 @@ The memberships for the context can then be obtained by a simple call to the `ge
 $users = $context->getMemberships();
 ```
 
-Similarly, use the resource link instance to get a list of users with acces to the resource link:
+Similarly, use the resource link instance to get a list of users with access to the resource link:
 
 ```
 $users = $resourceLink->getMemberships();
 ```
 
-Note that the `role` and `limit` options of this service are not supported by these methods, but can be applied when calling the get method of the `Service\Membership` service directly; for example, this
+Note that the `role` and `limit` options of this service are not supported by these methods, but the default limit for this service may be changed by setting the $defaultLimit static property; for example:
+
+```
+Service\Membership::$defaultLimit = 50;
+$users = $resourceLink->getMemberships();
+```
+
+Alternatively, it can be applied when calling the get method of the `Service\Membership` service directly; for example, this
 requests learners from the platform with the response split into pages of up to 50 users at a time:
 
 ```
@@ -42,14 +49,14 @@ $limit = 50;
 $membershipService = new Service\Membership($context, $url, $format, $limit);
 $users = $membershipService->get('http://purl.imsglobal.org/vocab/lis/v2/membership#Learner');
 ```
-Alternatively, the limit may be passed in the call to the `get` method:
+The limit may be set by passing it in the call to the `get` method:
 
 ```
 $membershipService = new Service\Membership($context, $url, $format);
 $users = $membershipService->get('http://purl.imsglobal.org/vocab/lis/v2/membership#Learner', $limit);
 ```
 
-The value passed here will override any value which has been set when the service was constructed.
+The value passed here will override the default limit (initialised to 100) and any value set when the service object was constructed.  Use a value of `0` for unlimited.
 
 ## Memberships extension service
 
