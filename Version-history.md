@@ -27,3 +27,4 @@ This library is based on the [PHP LTI Tool Provider classes](http://www.spvsoftw
 | 4.6.0   |  3-Dec-21 | Add support for making service requests for single pages with access to relative links included in the response<br>Fix issue when platforms enforce a page limit when none has been requested<br>Improve support for Course Groups service (order of parameters to `Service\Groups->get` method changed)<br>Add support for obsolete link-level membership service endpoint<br>Improved error logging for OAuth-signed messages<br>Constructor for `DataConnector` class has been changed to protected - always use its static `getDataConnector` method instead |
 | 4.6.1   |  5-Dec-21 | Add default limit property to relevant service classes<br>Bug fix |
 | 4.6.2   |  5-Jan-22 | Minor bug and documentation fixes |
+| 4.6.3   | 20-Jan-22 | Update UserResult->getId for users not associated with a resource link<br>Update to latest release of Firebase/php-jwt library<br>Minor bug fixes |
