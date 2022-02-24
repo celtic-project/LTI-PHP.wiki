@@ -28,3 +28,4 @@ This library is based on the [PHP LTI Tool Provider classes](http://www.spvsoftw
 | 4.6.1   |  5-Dec-21 | Add default limit property to relevant service classes<br>Bug fix |
 | 4.6.2   |  5-Jan-22 | Minor bug and documentation fixes |
 | 4.6.3   | 20-Jan-22 | Update UserResult->getId for users not associated with a resource link<br>Update to latest release of Firebase/php-jwt library<br>Minor bug fixes |
+| 4.6.4   | 23-Feb-22 | Fix bug with handling public keys in PEM format in Firebase JWT client<br>Enhance JWT clients<br>Enhance handling of Content items |
