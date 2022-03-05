@@ -1,6 +1,7 @@
 The library acts as an interface between the two systems to be connected using LTI.  It captures data en route from a platform to a tool and saves these in a storage device, such as a database.  Support for a range of databases is included in the library:
 
-* MySQL/MySQLi
+* MySQL (deprecated)
+* MySQLi
 * SQL Server
 * Oracle
 * PostgreSQL
@@ -20,7 +21,7 @@ Please refer to the [class definition documentation](http://www.spvsoftwareprodu
 
 A data connector instance is required to initialise the entities defined in this library.  This is a mechanism for abstracting the data persistence from the application code and allows support for different databases as well as bespoke implementations based on an existing table structure within an application.  It is also possible to set up a dummy application which does not persist any data.
 
-### MySQL database
+### MySQL database (deprecated)
 
 When using the PHP MySQL library, connect to the database in the normal way (using a server name, user name and password) and use the MySQL link identifier which is returned to create the data connector.  A table name prefix (e.g. 'app1_') can be optionally included.
 
@@ -32,6 +33,8 @@ mysql_select_db($dbSchema);
 
 $dataConnector = DataConnector\DataConnector::getDataConnector($db, 'app1_');
 ```
+
+(This has been tested with MySQL Server 8.0.)
 
 ### MySQLi database
 
@@ -45,6 +48,8 @@ mysqli_select_db($dbSchema);
 
 $dataConnector = DataConnector\DataConnector::getDataConnector($db, 'app1_');
 ```
+
+(This has been tested with MySQL Server 8.0.)
 
 ### Microsoft SQL Server database
 
@@ -62,7 +67,7 @@ $db = sqlsrv_connect($dbSchema, $connectionInfo);
 $dataConnector = DataConnector\DataConnector::getDataConnector($db, 'app1_', 'sqlsrv');
 ```
 
-(This has been tested with SQL Sever 2017.)
+(This has been tested with SQL Sever 2019.)
 
 
 ### Oracle database
@@ -80,7 +85,7 @@ $db = oci_connect($dbSchema, $dbUser, $dbPassword);
 $dataConnector = DataConnector\DataConnector::getDataConnector($db, 'app1_', 'oci');
 ```
 
-(This has been tested with Oracle 18.0.)
+(This has been tested with Oracle 21c.)
 
 ### PostgreSQL database
 
@@ -97,7 +102,7 @@ $db = pg_connect($dbServer, $dbUser, $dbPassword);
 $dataConnector = DataConnector\DataConnector::getDataConnector($db, 'app1_', 'pg');
 ```
 
-(This has been tested with PostgreSQL 9.5.3.)
+(This has been tested with PostgreSQL 14.2.)
 
 ### PHP Data Objects (PDO) interface
 
@@ -113,6 +118,8 @@ $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);  // optional
 
 $dataConnector = DataConnector\DataConnector::getDataConnector($db);
 ```
+
+(This has been tested with MySQL Server 8.0.)
 
 #### SQLite
 
@@ -133,7 +140,7 @@ $db = new PDO("mssql:host={$dbHost};dbname={$dbSchema}", $dbUser, $dbPassword);
 $dataConnector = DataConnector\DataConnector::getDataConnector($db);
 ```
 
-(This has been tested with SQL Sever 2017.)
+(This has been tested with SQL Sever 2019.)
 
 #### Oracle
 
@@ -144,7 +151,7 @@ $db = new PDO("oci:dbname={$dbSchema}", $dbUser, $dbPassword);
 $dataConnector = DataConnector\DataConnector::getDataConnector($db);
 ```
 
-(This has been tested with Oracle 18.0.)
+(This has been tested with Oracle 21c.)
 
 #### PostgreSQL
 
@@ -156,7 +163,7 @@ $db = new PDO("pgsql:host=localhost;port=5432;dbname=test", $dbUser, $dbPassword
 $dataConnector = DataConnector\DataConnector::getDataConnector($db);
 ```
 
-(This has been tested with PostgreSQL 9.5.3.)
+(This has been tested with PostgreSQL 14.2.)
 
 ### Other connectors
 

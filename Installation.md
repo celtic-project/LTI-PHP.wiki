@@ -66,6 +66,10 @@ The class files can be automatically loaded into your web application by loading
 ```
 If needed, change the value of the `$base_dir` variable to wherever you located the library files.
 
+### WordPress
+
+A plugin named `ceLTIc LTI Library` is available from the WordPress Plugins repository for use with a WordPress plugin (such as the [*LTI Tool*](https://github.com/celtic-project/wordpress-lti/) plugin).
+
 ## Database tables
 
 The library uses a set of database files to record LTI-related data, including the keys and secrets issued to tool consumers.  The DDL for creating these tables is given below.  The library supports adding a prefix to the table names so that, for example, you may wish to change `lti2_consumer` to something like `app1_lti2_consumer`.  If you want to change the name of the table itself, make sure you update the constants in the DataConnector class file.  You may also adapt this structure to integrate it with your own application tables - just create your own subclass of the `DataConnector\DataConnector` class to implement the SQL to access the required objects from wherever they exist in your database (or other storage device).
@@ -301,6 +305,33 @@ ALTER TABLE lti2_access_token
   ADD CONSTRAINT lti2_access_token_lti2_consumer_FK1 FOREIGN KEY (consumer_pk)
   REFERENCES lti2_consumer (consumer_pk);
 ```
+
+#### Update for SQL Server
+
+Any implementation created with version 4.6.4 (or prior) using the default tables with a SQL Server database should update the constraints on the platform and tool tables using SQL statements such as:
+
+```
+ALTER TABLE lti2_consumer DROP CONSTRAINT UC_lti2_consumer_consumer_key;
+
+ALTER TABLE lti2_consumer DROP CONSTRAINT UC_lti2_consumer_platform;
+
+CREATE UNIQUE INDEX UC_lti2_consumer_consumer_key ON lti2_consumer
+  (consumer_key) WHERE (consumer_key IS NOT NULL);
+
+CREATE UNIQUE INDEX UC_lti2_consumer_platform ON lti2_consumer
+  (platform_id, client_id, deployment_id)
+  WHERE (platform_id IS NOT NULL) AND (client_id IS NOT NULL) AND
+   (deployment_id IS NOT NULL);
+```
+
+```
+ALTER TABLE lti2_tool DROP CONSTRAINT UC_lti2_tool_initiate_login_url;
+
+CREATE UNIQUE INDEX UC_lti2_tool_initiate_login_url ON lti2_tool
+  (initiate_login_url) WHERE (initiate_login_url IS NOT NULL);
+```
+
+The above statements should be adjusted if a table name prefix is being used.
 
 ### PHP source file changes
 
