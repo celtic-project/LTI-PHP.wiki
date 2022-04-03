@@ -22,7 +22,7 @@ A common process for handling messages by a tool is implemented via the `handleR
 
 ## Validating a launch request
 
-The primary use case for this library's classes is to validate an incoming launch request from a platform. Once a record has been initialised for the platform (see above), the verification of the authenticity of the LTI launch request is handled automatically by the `Tool` class.  A sub-class is created and the `onLaunch` method overridden to define the code to be run when a valid launch request is received.
+The primary use case for this library's classes is to validate an incoming launch request from a platform. Once a record has been initialised for the platform (see *Initialising a platform* section in [[Usage]]), the verification of the authenticity of the LTI launch request is handled automatically by the `Tool` class.  A sub-class is created and the `onLaunch` method overridden to define the code to be run when a valid launch request is received.
 
 ```
 use ceLTIc\LTI;
@@ -344,7 +344,7 @@ $messageParameters['lis_person_name_full'] = $user->name;
 $messageParameters['tool_consumer_instance_name'] = 'The University of Testing';
 ...
 
-// Initialise the tool and platform (see above)
+// Initialise the tool and platform (see Usage page)
 $tool = Tool::fromRecordId($toolId, $dataConnector);
 Tool::$defaultTool = $tool;
 

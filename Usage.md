@@ -92,7 +92,7 @@ $dataConnector = DataConnector\DataConnector::getDataConnector($db, 'app1_', 'oc
 When using the PHP pg library, connect to the database in the normal way (using a server name, user name and password) and use the pg link identifier which is returned to create the data connector.  A table name prefix (e.g. 'app1_') can be optionally included.
 
 ```
-````use ceLTIc\LTI\DataConnector;
+use ceLTIc\LTI\DataConnector;
 
 /*
   Example: $dbServer= 'host=localhost port=5432 dbname=test';
@@ -342,6 +342,12 @@ $tool->requiredScopes = array(
     LTI\Service\Score::$SCOPE,
     LTI\Service\Membership::$SCOPE
 );
+```
+
+The IMS supports the use of HTTP GET or HTTP POST when a tool sends an authentication request to the platform.  By default the library uses HTTP POST, but this can be changed to using HTTP GET by setting the `$authenticateUsingGet` static property to `true`:
+
+```
+Tool::$authenticateUsingGet = true;
 ```
 
 ## Dynamic registration

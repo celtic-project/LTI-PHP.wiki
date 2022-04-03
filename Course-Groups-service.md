@@ -1,5 +1,4 @@
-The Course Gropups service allow a tool to obtain group membership information from a platform.  This
-information can be obtained by using the [[Memberships service]], or by using the Course Groups service directly.
+The Course Gropups service allow a tool to obtain group membership information from a platform.  This information can be obtained by using the [[Memberships service]], or by using the Course Groups service directly.
 
 The Course Groups service class offers the following methods:
 
