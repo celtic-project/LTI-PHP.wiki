@@ -42,8 +42,16 @@ These configuration options should be saved in the settings area of the platform
 $platform->setSetting('canvas.per_page', '75');
 ```
 
-The options must be specified for each Canvas instance defined within the tool at least the domain
+The options must be specified for each Canvas instance defined within the tool; at least the domain
 and access token will be different for each.
+
+When using LTI 1.3, the Canvas course ID must also be explicitly passed as a custom parameter:
+
+```
+canvas_course_id=$Canvas.course.id
+```
+
+(This parameter is automatically included by Canvas for connections using earlier releases of LTI.)
 
 ### Prerequisites
 

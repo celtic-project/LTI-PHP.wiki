@@ -85,3 +85,4 @@ The current implementation has the following limitations:
 
 1. The roles returned for each user do not include any administrator roles which may apply to the user and would be included in an LTI message.
 1. The value of the `lis_result_sourcedid` parameter is not included.
+1. Only groupings in which users only belong to one of its constituent groups are recognised.
