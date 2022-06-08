@@ -78,6 +78,25 @@ do {
 } while ($url);
 ```
 
+## HTTP clients
+
+Requests are sent using an HTTP client.  The library includes two implementations of the `Http\ClientInterface`:
+* `CurlClient` - uses the Curl library
+* `StreamClient` - uses a file stream
+By default, Curl is used if it is available.  This can be overridden by setting the client; for example:
+
+```
+uses ceLTIc\LTI\Http;
+
+Http\HttpMessage::setHttpClient(new Http\StreamClient());
+```
+
+The Curl client has an option to override the default HTTP version; for example:
+
+```
+Http\CurlClient::$httpVersion = CURL_HTTP_VERSION_1_1;
+```
+
 ## LTI 1.3
 
 LTI 1.3 does not sign each service request; instead an access token must be obtained which is then passed to authorise each service request.  The request for an access token involves a signed JWT for which a private key is required.  In addition, the access token may be requested for use with more than one service.  This library works on the assumption that a single access token will be used with each platform, so the tokens will be requested for all the services a tool might use.
