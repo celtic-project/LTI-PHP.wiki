@@ -183,6 +183,45 @@ public function doRegistration()
 
 The `onDashboard` and `onConfigure` methods are provided to handle the unofficial `DashboardRequest` and `ConfigureLaunchRequest` message types.
 
+### Strict LTI conformance checks
+
+By default the library will allow certain discrepancies between the parameters passed and the LTI specifications.  A strict check can be enforced via a parameter to the `handleRequest` method:
+
+```
+$strictMode = true;
+
+$tool->handleRequest($strictMode);
+```
+
+### Third-party cookies
+
+Browsers are tightening their security rules over allowing third-party cookies.  The library includes code which attempts to identify when a tool's cookies are being blocked and, when they are, an attempt is made to open the tool in a new window.  This process may involve forcing the PHP session ID to revert to its original value (when the first attempt to process a message was made).  When this occurs the `onResetSessionId` method is called in case the tool has any additional changes which need to be made at such a time (for example, if it has implemented a custom session handler).
+
+Note that the third-party cookie check is only made when a relaunch is requested (LTI 1.0.1/1.1.2) or with LTI 1.3 messages; it will not be made during a standard OAuth-signed message.  The check can be disabled via a parameter to the `handleRequest` method:
+
+```
+$strictMode = false;
+$disableCookieCheck = true;
+
+$tool->handleRequest($strictMode, $disableCookieCheck);
+```
+
+### Warnings
+
+If an error is detected during the processing of a message the cause is reported in the `reason` property (as well as the `ok` property being set to `false`).  The reported error will be the first found.  If a message includes additional errors, these may be reported as warnings via a parameter to the `handleRequest` method:
+
+```
+$strictMode = false;
+$disableCookieCheck = false;
+$generateWarnings = true;
+
+$tool->handleRequest($strictMode, $disableCookieCheck, $generateWarnings);
+```
+
+Any warning messages will be included in the `warnings` array property (e.g. `$tool->warnings`).
+
+If a message successfully passes its checks but strict mode is not enabled, then any checks which have been ignored will be reported as warnings if this feature has been enabled.
+
 ## Communicating from a tool to a platform
 
 When a tool processes an incoming message, it automatically looks up the details of the sending platform to allow it to verify its authenticity.  When a tool need to send a message to a platform it must set up both an object to represent itself and one to represent the receiving platform.  For example,
