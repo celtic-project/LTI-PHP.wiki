@@ -26,12 +26,12 @@ A data connector instance is required to initialise the entities defined in this
 When using the PHP MySQL library, connect to the database in the normal way (using a server name, user name and password) and use the MySQL link identifier which is returned to create the data connector.  A table name prefix (e.g. 'app1_') can be optionally included.
 
 ```
-use ceLTIc\LTI\DataConnector;
+use ceLTIc\LTI\DataConnector\DataConnector;
 
 $db = mysql_connect($dbServer, $dbUser, $dbPassword);
 mysql_select_db($dbSchema);
 
-$dataConnector = DataConnector\DataConnector::getDataConnector($db, 'app1_');
+$dataConnector = DataConnector::getDataConnector($db, 'app1_');
 ```
 
 (This has been tested with MySQL Server 8.0.)
@@ -41,12 +41,12 @@ $dataConnector = DataConnector\DataConnector::getDataConnector($db, 'app1_');
 When using the PHP MySQLi library, connect to the database in the normal way (using a server name, user name and password) and use the MySQLi link identifier which is returned to create the data connector.  A table name prefix (e.g. 'app1_') can be optionally included.
 
 ```
-use ceLTIc\LTI\DataConnector;
+use ceLTIc\LTI\DataConnector\DataConnector;
 
 $db = mysqli_connect($dbServer, $dbUser, $dbPassword);
 mysqli_select_db($dbSchema);
 
-$dataConnector = DataConnector\DataConnector::getDataConnector($db, 'app1_');
+$dataConnector = DataConnector::getDataConnector($db, 'app1_');
 ```
 
 (This has been tested with MySQL Server 8.0.)
@@ -56,7 +56,7 @@ $dataConnector = DataConnector\DataConnector::getDataConnector($db, 'app1_');
 When using the PHP sqlsrv library, connect to the database in the normal way (using a server name, user name and password) and use the sqlsrv link identifier which is returned to create the data connector.  A table name prefix (e.g. 'app1_') can be optionally included.
 
 ```
-use ceLTIc\LTI\DataConnector;
+use ceLTIc\LTI\DataConnector\DataConnector;
 
 /*
  * Example: $dbServer = '(local)';
@@ -64,7 +64,7 @@ use ceLTIc\LTI\DataConnector;
 $connectionInfo = array('Database' => $dbServer, 'UID' => $dbUser, 'PWD' => $dbPassword);
 $db = sqlsrv_connect($dbSchema, $connectionInfo);
 
-$dataConnector = DataConnector\DataConnector::getDataConnector($db, 'app1_', 'sqlsrv');
+$dataConnector = DataConnector::getDataConnector($db, 'app1_', 'sqlsrv');
 ```
 
 (This has been tested with SQL Sever 2019.)
@@ -75,14 +75,14 @@ $dataConnector = DataConnector\DataConnector::getDataConnector($db, 'app1_', 'sq
 When using the PHP oci library, connect to the database in the normal way (using a server name, user name and password) and use the oci link identifier which is returned to create the data connector.  A table name prefix (e.g. 'app1_') can be optionally included.
 
 ```
-use ceLTIc\LTI\DataConnector;
+use ceLTIc\LTI\DataConnector\DataConnector;
 
 /*
  * Example: $dbSchema = '//localhost:1521/orcl';
  */
 $db = oci_connect($dbSchema, $dbUser, $dbPassword);
 
-$dataConnector = DataConnector\DataConnector::getDataConnector($db, 'app1_', 'oci');
+$dataConnector = DataConnector::getDataConnector($db, 'app1_', 'oci');
 ```
 
 (This has been tested with Oracle 21c.)
@@ -92,14 +92,14 @@ $dataConnector = DataConnector\DataConnector::getDataConnector($db, 'app1_', 'oc
 When using the PHP pg library, connect to the database in the normal way (using a server name, user name and password) and use the pg link identifier which is returned to create the data connector.  A table name prefix (e.g. 'app1_') can be optionally included.
 
 ```
-use ceLTIc\LTI\DataConnector;
+use ceLTIc\LTI\DataConnector\DataConnector;
 
 /*
   Example: $dbServer= 'host=localhost port=5432 dbname=test';
 */
 $db = pg_connect($dbServer, $dbUser, $dbPassword);
 
-$dataConnector = DataConnector\DataConnector::getDataConnector($db, 'app1_', 'pg');
+$dataConnector = DataConnector::getDataConnector($db, 'app1_', 'pg');
 ```
 
 (This has been tested with PostgreSQL 14.2.)
@@ -111,12 +111,12 @@ Database connections can be also be made using the PHP PDO interface.  Here are 
 #### MySQL
 
 ```
-use ceLTIc\LTI\DataConnector;
+use ceLTIc\LTI\DataConnector\DataConnector;
 
 $db = new PDO("mysql:host={$dbHost};dbname={$dbSchema}", $dbUser, $dbPassword);
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);  // optional
 
-$dataConnector = DataConnector\DataConnector::getDataConnector($db);
+$dataConnector = DataConnector::getDataConnector($db);
 ```
 
 (This has been tested with MySQL Server 8.0.)
@@ -124,20 +124,20 @@ $dataConnector = DataConnector\DataConnector::getDataConnector($db);
 #### SQLite
 
 ```
-use ceLTIc\LTI\DataConnector;
+use ceLTIc\LTI\DataConnector\DataConnector;
 
 $db = new PDO('sqlite::memory:');
-$dataConnector = DataConnector\DataConnector::getDataConnector($db);
+$dataConnector = DataConnector::getDataConnector($db);
 ```
 
 #### Microsoft SQL Server
 
 ```
-use ceLTIc\LTI\DataConnector;
+use ceLTIc\LTI\DataConnector\DataConnector;
 
 $db = new PDO("mssql:host={$dbHost};dbname={$dbSchema}", $dbUser, $dbPassword);
 
-$dataConnector = DataConnector\DataConnector::getDataConnector($db);
+$dataConnector = DataConnector::getDataConnector($db);
 ```
 
 (This has been tested with SQL Sever 2019.)
@@ -145,10 +145,10 @@ $dataConnector = DataConnector\DataConnector::getDataConnector($db);
 #### Oracle
 
 ```
-use ceLTIc\LTI\DataConnector;
+use ceLTIc\LTI\DataConnector\DataConnector;
 
 $db = new PDO("oci:dbname={$dbSchema}", $dbUser, $dbPassword);
-$dataConnector = DataConnector\DataConnector::getDataConnector($db);
+$dataConnector = DataConnector::getDataConnector($db);
 ```
 
 (This has been tested with Oracle 21c.)
@@ -156,11 +156,11 @@ $dataConnector = DataConnector\DataConnector::getDataConnector($db);
 #### PostgreSQL
 
 ```
-use ceLTIc\LTI\DataConnector;
+use ceLTIc\LTI\DataConnector\DataConnector;
 
 $db = new PDO("pgsql:host=localhost;port=5432;dbname=test", $dbUser, $dbPassword);
 
-$dataConnector = DataConnector\DataConnector::getDataConnector($db);
+$dataConnector = DataConnector::getDataConnector($db);
 ```
 
 (This has been tested with PostgreSQL 14.2.)
@@ -168,6 +168,40 @@ $dataConnector = DataConnector\DataConnector::getDataConnector($db);
 ### Other connectors
 
 Bespoke connectors can be created by writing a sub-class of the `DataConnector\DataConnector` class.  This allows the data for the different LTI classes to be held in tables of your own design; those classes which are not required by your application can be ignored (just using the default method definition which assumes no data persistence).
+
+### Using Memcache for nonces
+
+Since nonce values have a short lifespan, their storage in a database table is an overhead which can be avoided by using a module such as Memcache.  When the Memcache option is enabled, the data connectors will use it instead of the platform nonce table.  A Memcache server on the defauklt port of localhost can be enabled as follows:
+
+```
+use ceLTIc\LTI\DataConnector\DataConnector;
+
+$enabled = DataConnector::useMemcache('localhost');
+```
+
+Alternatively, a port can be specified as follows:
+
+```
+use ceLTIc\LTI\DataConnector\DataConnector;
+
+$enabled = DataConnector::useMemcache('localhost', 11211);
+```
+
+The return value of the `useMemcache` method confirms whether the option was successfully enabled.  The request will fail (and the database used instead) if, for example, the Memcache module is not installed or if it was not possible to connect to the specified server.  The option can be disabled by passing an empty string as the host value, for example:
+
+```
+use ceLTIc\LTI\DataConnector\DataConnector;
+
+DataConnector::useMemcache('');
+```
+
+The current status of the option can be requested by omitting the parameters:
+
+```
+use ceLTIc\LTI\DataConnector\DataConnector;
+
+$isEnabled = DataConnector::useMemcache();
+```
 
 ## Initialising a platform
 
