@@ -6,6 +6,7 @@ The class library provides support for the following messages sent by platforms 
 * `ToolProxyRegistrationRequest` - LTI 2 tool proxy registration request
 * `LtiStartProctoring` - start a proctoring process
 * `LtiEndAssessment` - end a proctoring process
+* `LtiSubmissionReviewRequest` - submission review request
 * `DashboardRequest` - an unofficial extension for handling portal-type content
 * `ConfigureLaunchRequest` - an unoffcial extension for configuration requests
 * *Authentication request* - the mechanism used in LTI 1.3 to confirm that a message should be sent by a platform
@@ -105,6 +106,16 @@ function onLaunch() {
     $this->reason = 'Incomplete data in launch message';
 
 }
+```
+
+### The onAuthenticate method
+
+The `onAuthenticate` method is called when a platform or tool is handling an LTI 1.3 authentication request message.  The default platform implementation ensures that the original message is sent to the tool provided any `login_hint` and `lti_message_hint` parameters have their correct values.  The default tool implementation will check the returned state and nonce values (including against those stored in the [[platform storage|Platform_storage]] frame when used).  By default a state has a life of 10 seconds but this can be altered as required; for example:
+
+```
+use ceLTIc\LTI\Tool;
+
+Tool::$stateLife = 60;  // Allow 60 seconds for an authentication request
 ```
 
 ### Content-item/deep linking and registration messages
