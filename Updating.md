@@ -29,7 +29,7 @@ In version 4 a number of constants were defined to represent the different types
 | Version 4               | Version 5         |
 | ---                     | ---               |
 | Tool::ID_SCOPE_ID_ONLY  | IdScope::IdOnly   |
-| Tool::ID_SCOPE_GLOBAL   | IdScope::Global   |
+| Tool::ID_SCOPE_GLOBAL   | IdScope::Platform |
 | Tool::ID_SCOPE_CONTEXT  | IdScope::Context  |
 | Tool::ID_SCOPE_RESOURCE | IdScope::Resource |
 
