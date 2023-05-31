@@ -2,6 +2,8 @@
 
 Version 5 updates the library for use with PHP 8.1+.  These updates include a number of backward incompatible code changes, but there are no changes to the underlying database tables.  In addition all [elements deprecated in version 4](http://www.spvsoftwareproducts.com/php/lti/docs/deprecated.html) have been removed.
 
+Updated [class definition documentation](http://www.spvsoftwareproducts.com/php/lti/docs-v5.0.0-rc2/) is available.
+
 When trying to support both versions 4 and 5 of this library, a check like the following can be made to determine which is active:
 
 ```
