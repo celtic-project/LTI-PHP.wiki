@@ -20,9 +20,9 @@ In version 4 a number of constants were defined to represent the different versi
 
 | Version 4            | Version 5      |
 | ---                  | ---            |
-| Util::LTI_VERSION1   | LogLevel::V1   |
-| Util::LTI_VERSION1P3 | LogLevel::V1P3 |
-| Util::LTI_VERSION2   | LogLevel::V2   |
+| Util::LTI_VERSION1   | LtiVersion::V1   |
+| Util::LTI_VERSION1P3 | LtiVersion::V1P3 |
+| Util::LTI_VERSION2   | LtiVersion::V2   |
 
 #### IdScope
 
