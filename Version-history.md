@@ -40,3 +40,4 @@ This library is based on the [PHP LTI Tool Provider classes](http://www.spvsoftw
 | 4.10.1 | 28-Nov-22 | Allow capabilities postMessages to be served from the parent window rather than the one passed to the tool (as a workaround for the current implementation in Anthology Learn) |
 | 4.10.2 | 31-May-23 | Miscellaneous bug fixes<br>Change default lti_message_hint to none<br>Add support for X_ORIGINAL_HOST header<br>Allow tools to disable use of platform storage<br>Add check for invalid context and resource link ID values<br>Improve method for parsing roles |
 | 4.10.3 | 13-Jun-23 | Miscellaneous bug fixes<br>Updates to avoid deprecation warnings with PHP 8.1+<br>Corrections to documentation comments |
+| 5.0.0 | 31-Jul-23 | Updated for PHP 8.1 - see [[Updating]] page for backward incompatible changes |

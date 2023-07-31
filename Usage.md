@@ -1,27 +1,27 @@
 The library acts as an interface between the two systems to be connected using LTI.  It captures data en route from a platform to a tool and saves these in a storage device, such as a database.  Support for a range of databases is included in the library:
 
-* MySQL (deprecated)
+* MySQL (deprecated, removed in version 5+)
 * MySQLi
 * SQL Server
 * Oracle
 * PostgreSQL
 * PHP PDO drivers
 
-But a bespoke data connector can be defined to handle other forms of storage or to accommodate different database structures.
+But a bespoke data connector can be defined to handle other forms of storage or to accommodate different database structures (see the [WordPress LTI Platform plugin](https://github.com/celtic-project/wordpress-lti-platform) for an example).
 
 The handling of LTI [[messages|Messages]] and [[service requests|Services]] are covered in separate sections.  Whilst originally written for use by Tools, the library has been extended to provide support for Platforms.
 
 ## Library class definitions
 
-This page describes the usage of version 4 of the library; **follow this link for details relating to [[version 3|Usage version 3]]**.
+This page describes the usage of version 4+ of the library; **follow this link for details relating to [[version 3|Usage version 3]]**.
 
-Please refer to the [class definition documentation](http://www.spvsoftwareproducts.com/php/lti/docs) for details of the classes defined in this library.  The [sample Rating application](https://github.com/celtic-project/Rating-PHP) provides a working example of the usage of this library.
+Please refer to the [class definition documentation](http://www.spvsoftwareproducts.com/php/lti/docs) for details of the classes defined in this library (or see for [version 4](http://www.spvsoftwareproducts.com/php/lti/v4/docs)).  The [sample Rating application](https://github.com/celtic-project/Rating-PHP) provides a working example of the usage of this library.
 
 ## Specifying a data connector
 
 A data connector instance is required to initialise the entities defined in this library.  This is a mechanism for abstracting the data persistence from the application code and allows support for different databases as well as bespoke implementations based on an existing table structure within an application.  It is also possible to set up a dummy application which does not persist any data.
 
-### MySQL database (deprecated)
+### MySQL database (deprecated and removed in version 5+)
 
 When using the PHP MySQL library, connect to the database in the normal way (using a server name, user name and password) and use the MySQL link identifier which is returned to create the data connector.  A table name prefix (e.g. 'app1_') can be optionally included.
 
@@ -167,11 +167,11 @@ $dataConnector = DataConnector::getDataConnector($db);
 
 ### Other connectors
 
-Bespoke connectors can be created by writing a sub-class of the `DataConnector\DataConnector` class.  This allows the data for the different LTI classes to be held in tables of your own design; those classes which are not required by your application can be ignored (just using the default method definition which assumes no data persistence).
+Bespoke connectors can be created by writing a sub-class of the `DataConnector\DataConnector` class (see the [WordPress LTI Platform plugin](https://github.com/celtic-project/wordpress-lti-platform) for an example).  This allows the data for the different LTI classes to be held in tables of your own design; those classes which are not required by your application can be ignored (just using the default method definition which assumes no data persistence).
 
 ### Using Memcache for nonces
 
-Since nonce values have a short lifespan, their storage in a database table is an overhead which can be avoided by using a module such as Memcache.  When the Memcache option is enabled, the data connectors will use it instead of the platform nonce table.  A Memcache server on the defauklt port of localhost can be enabled as follows:
+Since nonce values have a short lifespan, their storage in a database table is an overhead which can be avoided by using a module such as Memcache.  When the Memcache option is enabled, the data connectors will use it instead of the platform nonce table.  A Memcache server on the default port of localhost can be enabled as follows:
 
 ```
 use ceLTIc\LTI\DataConnector\DataConnector;
@@ -386,7 +386,7 @@ Tool::$authenticateUsingGet = true;
 
 ## Dynamic registration
 
-Moodle 3.10 introduced a mechanism for dynamically registering an LTI 1.3 tool in its platform.  This is supported via the `onRegistration` method of the Tool class; see the [[Messages]] page for more information.  This allows a tool to automatically create a platform definition based on details it provides during this process.  The configuration information passed to the platform during this process is taken from the tool's initialisation data as used for LTI 2 configurations (see above).  Specifically, a tool must be defined with the following details:
+The 1EdTech specification for dynamically registering an LTI 1.3 tool has been implemented by some LTI platforms.  This is supported via the `onRegistration` method of the Tool class; see the [[Messages]] page for more information.  This allows a tool to automatically create a platform definition based on details it provides during this process.  The configuration information passed to the platform during this process is taken from the tool's initialisation data as used for LTI 2 configurations (see above).  Specifically, a tool must be defined with the following details:
 
 * baseUrl
 * product:

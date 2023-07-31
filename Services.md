@@ -13,7 +13,7 @@ In order to submit a service request, the related object is required.  For examp
 $resourceLink = LTI\ResourceLink::fromRecordId($_SESSION['resource_link_pk'], $dataConnector);
 ```
 
-Otherwise using the platform record ID (saved in the session when the user first launched) and the resource link ID is likely to be the most convenient mechansim:
+Otherwise using the platform record ID (saved in the session when the user first launched) and the resource link ID is likely to be the most convenient mechanism:
 
 ```
 $platform = LTI\Platform::fromPlatformId($_SESSION['platform_pk'], $dataConnector);
@@ -61,7 +61,7 @@ $membershipService = new Service\Membership($context, $url, $format, $limit, $pa
 $users = $membershipService->get();
 ```
 
-Since the `pagingMode` was set to `true`, the `$users` array will contain the first 50 users from the platform rather than the entire set.  Any remaining users can be retreived by sending requests to the `next` relative link included in each response.  For example:
+Since the `pagingMode` was set to `true`, the `$users` array will contain the first 50 users from the platform rather than the entire set.  Any remaining users can be retrieved by sending requests to the `next` relative link included in each response.  For example:
 
 ```
 $url = $context->getSetting('custom_context_memberships_v2_url');
@@ -136,7 +136,7 @@ EOD;
 LTI\Tool::$defaultTool = new MyApp();
 ```
 
-The `kid` property can be any string and is only required if the tool offers a JWKS endpoint from which platforms can retrieve the tool's public key.  The private key may be set by reference to a value defined elsewhere; it is important to keep this value secure.  The `requiredScopes` is an array of all the scopes used by the tool so that access token requests can be approproately scoped.  If left empty, only the scope of the service being used will be requested, so if another service is used later, another access token will have to be requested.  When makign service requests via the methods built into this ibrary, the `platform` property of the default tool will automatically be set to the platform corresponding to the object for which the service request is being made.  But when using a service class directly be sure to set the `platform` property before making the call; for example:
+The `kid` property can be any string and is only required if the tool offers a JWKS endpoint from which platforms can retrieve the tool's public key.  The private key may be set by reference to a value defined elsewhere; it is important to keep this value secure.  The `requiredScopes` is an array of all the scopes used by the tool so that access token requests can be appropriately scoped.  If left empty, only the scope of the service being used will be requested, so if another service is used later, another access token will have to be requested.  When making service requests via the methods built into this library, the `platform` property of the default tool will automatically be set to the platform corresponding to the object for which the service request is being made.  But when using a service class directly be sure to set the `platform` property before making the call; for example:
 
 ```
 LTI\Tool::$defaultTool->platform = $platform;
@@ -146,7 +146,7 @@ Platforms may either be provided with the tool's public key or a JSON Web Key en
 
 ### Access tokens
 
-When a service request is to be made any existing, unexpired access token obtained from the platform will be used.  If the request fails (or if there is no access token to use) a new access token will be requested.  The request will include the scope for the service being used as well as any other scopes specified `requiredScopes` property of the default tool (see above).  In that way the access token should be usable by any service request the tool makes until it expires.  If this also fails then an access token is requested for the specific scope required in case the previous requst was rejected because the platform did not accept all of the requested scopes and rejected them all as a result.  No methods are provided for using the access token service directly as this is all handled automatically by the library when a service request is made.
+When a service request is to be made any existing, unexpired access token obtained from the platform will be used.  If the request fails (or if there is no access token to use) a new access token will be requested.  The request will include the scope for the service being used as well as any other scopes specified `requiredScopes` property of the default tool (see above).  In that way the access token should be usable by any service request the tool makes until it expires.  If this also fails then an access token is requested for the specific scope required in case the previous request was rejected because the platform did not accept all of the requested scopes and rejected them all as a result.  No methods are provided for using the access token service directly as this is all handled automatically by the library when a service request is made.
 
 The IMS specification does not prescribe a scope for older services so the following are recommended:
 

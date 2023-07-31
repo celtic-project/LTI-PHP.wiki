@@ -97,7 +97,7 @@ In version 4 a number of constants were defined to represent the different level
 
 ### Type hinting
 
-Type hinting is used for method definitions so these should match if ovverridden when extending any classes.  For example, the following methods are defined in the `ceLTIc\LTI\Tool` class:
+Type hinting is used for method definitions so these should match if overridden when extending any classes.  For example, the following methods are defined in the `ceLTIc\LTI\Tool` class:
 
 ```
 protected function onInitiateLogin(array $requestParameters, array &$authParameters): void
@@ -148,7 +148,7 @@ All methods, constants and properties which are deprecated in version 4 have bee
 * Const ToolProvider::LTI_VERSION1
 * Const ToolProvider::LTI_VERSION2
 
-See the [class definition documentation](http://www.spvsoftwareproducts.com/php/lti/docs/deprecated.html) for more details of deprecated elements.
+See the [class definition documentation](http://www.spvsoftwareproducts.com/php/lti/v4/docs/deprecated.html) for more details of deprecated elements.
 
 ### Removed methods
 

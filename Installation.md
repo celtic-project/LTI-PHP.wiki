@@ -1,6 +1,6 @@
 ## PHP source files
 
-This page describes the installation of version 4 of the library; **follow this link for details relating to [[version 3|Installation version 3]]**.
+This page describes the installation of version 4+ of the library; **follow this link for details relating to [[version 3|Installation version 3]]**.
 
 ### Using Composer
 
@@ -8,11 +8,11 @@ Add the following entry to the require element of the `composer.json` file for y
 
 ```
   "require" : {
-    "celtic/lti": "^4.0.0"
+    "celtic/lti": "^5.0.0"
   },
 ```
 
-In a command-line interface, change directory to the root of your web application and run the following command:
+(or use 4.0.0 for version 4 of the library). In a command-line interface, change directory to the root of your web application and run the following command:
 
 ```
 composer install
@@ -259,9 +259,13 @@ ALTER TABLE lti2_tool
   ADD UNIQUE INDEX lti2_tool_initiate_login_url_UNIQUE (initiate_login_url ASC);
 ```
 
-## Updating from version 3
+## Migrating from version 4 to version 5
 
-Updating to this release of the LTI class library from the previous version requires alterations to the database structure and optional changes to the PHP source files.
+Version 5 is an updated for PHP 8.1+ and requires some code changes where new PHP features have been utilised (e.g. Enumerations).  See the [[Updating]] page for full details.
+
+## Migrating from version 3 to version 4
+
+Updating to the version 4 release of the LTI class library from the version 3 requires alterations to the database structure and optional changes to the PHP source files.
 
 ### Database alterations
 
@@ -335,7 +339,7 @@ The above statements should be adjusted if a table name prefix is being used.
 
 ### PHP source file changes
 
-The library has been updated to use the latest LTI terminology of `Platform` and `Tool` rather than `Tool Consuner` and `Tool Provider`.  This involves changes to the names of classes, methods and properties, but the old names have not been removed, they are just deprecated.  So the following changes are recommended but optional at this time:
+The library has been updated to use the latest LTI terminology of `Platform` and `Tool` rather than `Tool Consumer` and `Tool Provider`.  This involves changes to the names of classes, methods and properties, but the old names have not been removed, they are just deprecated.  So the following changes are recommended but optional at this time:
 
 * Change all `ceLTIc/LTI/ToolConsumer` class references to `ceLTIc/LTI/Platform` and use the `Platform::fromConsumerKey()` method instead of the class constructor.
 * Change all `ceLTIc/LTI/ToolProvider` class references to `ceLTIc/LTI/Tool`.
@@ -344,4 +348,4 @@ The library has been updated to use the latest LTI terminology of `Platform` and
 * Change all uses of the `LTI_VERSION1` and `LTI_VERSION2` constants from the `ToolProvider` class to the `Util` class.
 * Change all uses of the `getRandomString()` method from the `DataConnector` class to the `Util` class.
 
-See the *Deprecated list* in the [class definition documentation](http://www.spvsoftwareproducts.com/php/lti/docs) for more details.
+See the *Deprecated list* in the [class definition documentation](http://www.spvsoftwareproducts.com/php/lti/v4/docs) for more details.

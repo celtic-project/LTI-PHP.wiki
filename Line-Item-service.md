@@ -69,7 +69,7 @@ Since no limit was specified the service default (initialised to unlimited) will
 $lineItems = $context->getLineItems(null, null, 50);
 ```
 
-In this case, the method will return all of the tool's line items for the context, but the platform will only send up to 50 at a time so executing the method may generate more than one request to the platform.  The lineitems are not persisted by the library, so you may wish to store any details you wish to re-use later to save making this request too often.
+In this case, the method will return all of the tool's line items for the context, but the platform will only send up to 50 at a time so executing the method may generate more than one request to the platform.  The line items are not persisted by the library, so you may wish to store any details you wish to re-use later to save making this request too often.
 
 ## Create a new line item
 
@@ -85,7 +85,7 @@ $lineItem->tag = 'Essay';
 $ok = $context->createLineItem($lineItem);
 ```
 
-The line item object will be udpated with the endpoint assigned by the platform, as well as other changes the platform has made when creating the column.  To automatically associate the line item with a resource link use the ResourceLink object to create it:
+The line item object will be updated with the endpoint assigned by the platform, as well as other changes the platform has made when creating the column.  To automatically associate the line item with a resource link use the ResourceLink object to create it:
 
 ```
 use ceLTIc\LTI;

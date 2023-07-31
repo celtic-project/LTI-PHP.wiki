@@ -31,6 +31,6 @@ $user->ltiUserId = $ltiUserId;
 $groupsService->getGroups(true, $user);
 ```
 
-The default limit for the size of response pages from the platform can be overriden by changing the value of the `Service\Groups::$defaultLimit` property.
+The default limit for the size of response pages from the platform can be overridden by changing the value of the `Service\Groups::$defaultLimit` property.
 
 The `$user->groups` array will contain the groups the user is a member of.  Note that group information is not persisted by the library.

@@ -456,30 +456,15 @@ Note that it is not necessary to set the `platform` property of the tool object 
 
 LTI 1.3 uses JWTs to pass data between platforms and tools.  The library includes interfaces for the following open source PHP JWT libraries:
 * [PHP-JWT from Firebase](https://github.com/firebase/php-jwt)
-* [JOSE library from Spomky-labs](https://github.com/Spomky-Labs/jose/) [now deprecated]
 * [JWT Framework from the Web-Token project by Spomky-Labs](https://github.com/web-token/jwt-framework)
 
-Only the Firebase library is installed as a dependency of this library and is used by default.  One of the alternative libraries can be installed and used by setting the default JWT interface, for example:
-
-```
-use ceLTIc\LTI\Jwt;
-...
-Jwt\Jwt::setJwtClient(new Jwt\SpomkyLabsClient());
-```
-
-or
+Only the Firebase library is installed as a dependency of this library and is used by default.  An alternative library can be installed and used by setting the default JWT interface, for example:
 
 ```
 Jwt\Jwt::setJwtClient(new Jwt\WebTokenClient());
 ```
 
-These alternative libraries can be installed using Composer as follows:
-
-```
-composer require spomky-labs/jose
-```
-
-and
+The alternative library can be installed using Composer as follows:
 
 ```
 composer require web-token/jwt-core
@@ -495,6 +480,12 @@ In addition, the following packages are required if you wish to use the experime
 composer require web-token/jwt-encryption
 composer require web-token/jwt-encryption-algorithm-rsa
 composer require web-token/jwt-encryption-algorithm-aescbc
+```
+
+Alternatively, the entire library can be installed as follows:
+
+```
+composer require web-token/jwt-framework
 ```
 
 A JWT library of your own choice can be used by writing a `Jwt\ClientInterface` for it using the existing ones as a guide.
@@ -515,7 +506,7 @@ Note that the Firebase library does not support content encryption, so to use th
 
 ## Share keys
 
-There is typically a one-to-one relationship between a link created in a platform and a resource in a tool.  When the resurces offered by a tool are sharable items, such as content, this might be a many-to-one relationship, where many links in one or more platforms can be safely associated with the same resource in the tool.  However, when the resources offered by a tool are not suitable for sharing (for example, a group activity) the relationship is likely to be restricted to one-to-one, with each link in the platform being associated with its own acitvity within the tool.  But there may be times when an instructor would like to have students from more than one course or from more than one platform (i.e. from more than one link) to engage together in an activity.  In such cases a tool could implement a mechanism by which an instructor identifies which links are to be grouped together and this mapping used to direct students into the shared activity, but this may require giving  access to data from other platforms and having a convenient mechansim for identifying the links (which may have still to be created).  Thus, this library implements a simple mechanism of *share keys* which can be used to enable users launching from multiple links to be directed into a single resource at the tool end.  The process works as follows:
+There is typically a one-to-one relationship between a link created in a platform and a resource in a tool.  When the resources offered by a tool are sharable items, such as content, this might be a many-to-one relationship, where many links in one or more platforms can be safely associated with the same resource in the tool.  However, when the resources offered by a tool are not suitable for sharing (for example, a group activity) the relationship is likely to be restricted to one-to-one, with each link in the platform being associated with its own activity within the tool.  But there may be times when an instructor would like to have students from more than one course or from more than one platform (i.e. from more than one link) to engage together in an activity.  In such cases a tool could implement a mechanism by which an instructor identifies which links are to be grouped together and this mapping used to direct students into the shared activity, but this may require giving  access to data from other platforms and having a convenient mechanism for identifying the links (which may have still to be created).  Thus, this library implements a simple mechanism of *share keys* which can be used to enable users launching from multiple links to be directed into a single resource at the tool end.  The process works as follows:
 
 1.  One of the resource links is chosen to be the primary connection from which the sharing is controlled;
 1.  An instructor launched from the primary link generates a share key;
