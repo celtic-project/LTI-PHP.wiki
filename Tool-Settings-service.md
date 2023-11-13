@@ -34,13 +34,13 @@ array (
 That is, a simple array containing all the settings for the resource link.  This is equivalent to:
 
 ```
-$settings = $resourceLink->getToolSettings(Service\ToolSettings::MODE_CURRENT_LEVEL, true);
+$settings = $resourceLink->getToolSettings(null, true);
 ```
 
 If the `simple` parameter is set to `false` then the level will be included in the result array.  That is,
 
 ```
-$settings = $resourceLink->getToolSettings(Service\ToolSettings::MODE_CURRENT_LEVEL, false);
+$settings = $resourceLink->getToolSettings(null, false);
 ```
 
 would generate a result array of:
@@ -58,7 +58,7 @@ array (
 Settings for all the higher levels could have been included as follows:
 
 ```
-$settings = $resourceLink->getToolSettings(Service\ToolSettings::MODE_ALL_LEVELS, false);
+$settings = $resourceLink->getToolSettings(LTI\Enum\ToolSettingsMode::All, false);
 ```
 
 which would have returned:
@@ -86,7 +86,7 @@ array (
 Note that passing a value of `true` for the simple parameter would have resulted in the method returning a value of `false` as the array cannot contain settings from different levels with the same name.  However, it is possible to request only settings with distinct names (for those with the same name, the setting at the lowest level will be included):
 
 ```
-$settings = $resourceLink->getToolSettings(Service\ToolSettings::MODE_DISTINCT_NAMES);
+$settings = $resourceLink->getToolSettings(LTI\Enum\ToolSettingsMode::Distinct);
 ```
 
 This would return:
@@ -103,7 +103,7 @@ array (
 and
 
 ```
-$settings = $resourceLink->getToolSettings(Service\ToolSettings::MODE_DISTINCT_NAMES, false);
+$settings = $resourceLink->getToolSettings(LTI\Enum\ToolSettingsMode::Distinct, false);
 ```
 
 would return:
