@@ -133,14 +133,14 @@ The `setToolSettings` method takes a simple array of the setting names and value
 The `doSettingService($action, $value = null)` method is used to retrieve, save and delete data in the platform resource link.
 
 ```
-$setting = $resourceLink->doSettingService(LTI\ResourceLink::EXT_READ);
+$setting = $resourceLink->doSettingService(LTI\Enum\ServiceAction::Read);
 ```
 
 Note that the setting value may also be obtained from the settings of the `ResourceLink` (use `getSetting('ext_ims_lti_tool_setting')`).  This value is automatically updated whenever a new setting is saved.
 
 ```
 $setting = 'Please remember this ...';
-$ok = $resourceLink->doSettingService(LTI\ResourceLink::EXT_WRITE, $setting);
+$ok = $resourceLink->doSettingService(LTI\Enum\ServiceAction::Write, $setting);
 ...
-$ok = $resourceLink->doSettingService(LTI\ResourceLink::EXT_DELETE);
+$ok = $resourceLink->doSettingService(LTI\Enum\ServiceAction::Delete);
 ```

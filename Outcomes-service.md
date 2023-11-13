@@ -5,13 +5,13 @@ The library supports the following outcomes-related services:
 * Result service (defined in Assignment and Grades Services)
 * Unofficial Outcomes extension service
 
-Support is also included for the `resultData` extension to the Basic Outcomes service.  The `doOutcomesService` method in this library will automatically use whichever of these services is avaialable.
+Support is also included for the `resultData` extension to the Basic Outcomes service.  The `doOutcomesService` method in this library will automatically use whichever of these services is available.
 
 The user's grade may be retrieved from the grade book in the platform using a read operation:
 
 ```
 $outcome = new LTI\Outcome();
-if ($resourceLink->doOutcomesService(LTI\ResourceLink::EXT_READ, $outcome, $user)) {
+if ($resourceLink->doOutcomesService(LTI\Enum\ServiceAction::Read, $outcome, $user)) {
   $score = $outcome->getValue();
 }
 ```
@@ -20,7 +20,7 @@ The user's grade may be saved to the grade book in the platform using a write op
 
 ```
 $outcome = new LTI\Outcome($score);
-$ok = $resourceLink->doOutcomesService(LTI\ResourceLink::EXT_WRITE, $outcome, $user);
+$ok = $resourceLink->doOutcomesService(LTI\Enum\ServiceAction::Write, $outcome, $user);
 ```
 
 The score should normally be a decimal value between 0 and 1, but the doOutcomesService method makes every effort to convert the value passed to a format which is accepted by the platform; for example, a percentage of 65% may be converted to a decimal 0.65.  If the value cannot be converted to a decimal and the platform supports the Outcomes extension service then an attempt will be made to use this service instead.  But the points possible for an *Outcome* object may also be specified; for example:
@@ -34,7 +34,7 @@ The delete operation can be used to remove a grade from the grade book.
 
 ```
 $outcome = new LTI\Outcome();
-$resourceLink->doOutcomesService(LTI\ResourceLink::EXT_DELETE, $outcome, $user);
+$resourceLink->doOutcomesService(LTI\Enum\ServiceAction::Delete, $outcome, $user);
 ```
 
 The additional properties of the `Outcome` object are only used by the *Scores* and *Results* services.  For example:
@@ -46,7 +46,7 @@ $activityProgress = 'Submitted';
 $gradingProgress = 'Pending';
 $outcome = new LTI\Outcome($score, $pointsPossible, $activityProgress, $gradingProgress);
 $outcome->comment = 'Good work!';
-$ok = $resourceLink->doOutcomesService(LTI\ResourceLink::EXT_WRITE, $outcome, $user);
+$ok = $resourceLink->doOutcomesService(LTI\Enum\ServiceAction::Write, $outcome, $user);
 ```
 
 ## Basic Outcomes service
