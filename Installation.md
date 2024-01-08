@@ -81,6 +81,7 @@ the tables:
 * *SQL server*: [Tool](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti4-tables-mssql.sql) or [Platform](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti4-platform-mssql.sql)
 * *Oracle*: [Tool](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti4-tables-oracle.sql) or [Platform](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti4-platform-oracle.sql)
 * *PostgreSQL*: [Tool](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti4-tables-pgsql.sql) or [Platform](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti4-platform-pgsql.sql)
+* *SQLite*: [Tool](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti4-tables-sqlite.sql) or [Platform](https://github.com/celtic-project/LTI-PHP/blob/master/sql/lti4-platform-sqlite.sql) (NB remove the `STRICT` table constraints for versions of SQLite before 3.37.0)
 
 Use the *Tool* link when adding the library to a tool; use the *Platform* link when your application is acting as a platform.
 
