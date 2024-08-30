@@ -52,12 +52,13 @@ The `handleRequest` method checks the authenticity of the incoming request.  For
 
 For requests using LTI 1.3 a request is automatically sent to the platform's Authentication URL with JWT returned being verified using the platform's public key (either as recorded in the database or as retrieved from the JSON Web Key URL) and the current time.
 
-Only if the request passes all the checks is the `onLaunch` method called (see below).  The process also captures various standard launch parameters to allow access to services.  By default, some leniency against the LTI specification is permitted; for example, some checks are case insensitive with parameters being returned in the correct case.  **If strict adherence to the LTI specification is required** then the leniency which is applied by default can be disabled by setting the optional parameter to `true`:
+Only if the request passes all the checks is the `onLaunch` method called (see below).  The process also captures various standard launch parameters to allow access to services.  By default, some leniency against the LTI specification is permitted; for example, some checks are case insensitive with parameters being returned in the correct case.  **If strict adherence to the LTI specification is required** then the leniency which is applied by default can be disabled by setting the `Utuil::$strictMode` parameter to `true`:
 
 ```
-$tool->handleRequest(true);
-```
+use ceLTIc\LTI\Util;
 
+Util::$strictMode = true;
+```
 
 When a launch is not valid, the `onError` method is called but, by default, a message is returned to the platform with a more detailed reason to be logged (or displayed on the page if no return URL has been provided in the message).  If the tool's debug mode is set then the more detailed reason for the failure is also displayed to the user.  Debug mode can be set in your code; for example:
 
@@ -196,13 +197,15 @@ The `onDashboard` and `onConfigure` methods are provided to handle the unofficia
 
 ### Strict LTI conformance checks
 
-By default the library will allow certain discrepancies between the parameters passed and the LTI specifications.  A strict check can be enforced via a parameter to the `handleRequest` method:
+By default the library will allow certain discrepancies between the parameters passed and the LTI specifications.  A strict check can be enforced by setting a parameter in the Util class:
 
 ```
-$strictMode = true;
+use ceLTIc\LTI\Util;
 
-$tool->handleRequest($strictMode);
+Util::$strictMode = true;
 ```
+
+(This supercedes the $strictMode parameter of the `handleRequest` method which should now be passed with a `null` value, or omitted.)
 
 ### Third-party cookies
 
@@ -211,10 +214,9 @@ Browsers are tightening their security rules over allowing third-party cookies. 
 Note that the third-party cookie check is only made when a relaunch is requested (LTI 1.0.1/1.1.2) or with LTI 1.3 messages; it will not be made during a standard OAuth-signed message.  The check can be disabled via a parameter to the `handleRequest` method:
 
 ```
-$strictMode = false;
 $disableCookieCheck = true;
 
-$tool->handleRequest($strictMode, $disableCookieCheck);
+$tool->handleRequest(null, $disableCookieCheck);
 ```
 
 ### Warnings
@@ -222,16 +224,15 @@ $tool->handleRequest($strictMode, $disableCookieCheck);
 If an error is detected during the processing of a message the cause is reported in the `reason` property (as well as the `ok` property being set to `false`).  The reported error will be the first found.  If a message includes additional errors, these may be reported as warnings via a parameter to the `handleRequest` method:
 
 ```
-$strictMode = false;
 $disableCookieCheck = false;
 $generateWarnings = true;
 
-$tool->handleRequest($strictMode, $disableCookieCheck, $generateWarnings);
+$tool->handleRequest(null, $disableCookieCheck, $generateWarnings);
 ```
 
-Any warning messages will be included in the `warnings` array property (e.g. `$tool->warnings`).
+Error messages can be retrieved by calling the `Util::getMessages(true)` method.
 
-If a message successfully passes its checks but strict mode is not enabled, then any checks which have been ignored will be reported as warnings if this feature has been enabled.
+If a message successfully passes its checks but strict mode is not enabled, then any checks which have been ignored will be reported as warnings (retrieved from the `Util::getMessages(false)` method) if this feature has been enabled.
 
 ## Communicating from a tool to a platform
 
