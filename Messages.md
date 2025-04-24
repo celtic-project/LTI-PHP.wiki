@@ -100,6 +100,8 @@ Tool::$allowCustomQueryParameters = true;
 $tool->handleRequest();
 ```
 
+When a custom parameter is passed in both the message body and the query string of the message URL, the value of the former will take precedence.
+
 ### The onLaunch method
 
 The `onLaunch` method may be used to:
