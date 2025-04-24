@@ -48,3 +48,4 @@ This library is based on the [PHP LTI Tool Provider classes](http://www.spvsoftw
 | 5.1.2 | 30-Sep-24 | Fix typo in Score service<br>Add check that message URL is a string<br>Correct unofficial outcomes service for non-numeric outcomes<br>Report error when unable to sign JWT<br>Fix setting of returnUrl property |
 | 5.1.3 |  4-Oct-24 | Fixed TypeError in CanvasApi |
 | 5.1.4 | 16-Nov-24 | Allow iss parameter to be included in LTI messages<br>Minor bug fixes |
+| 5.2.0 | 24-Apr-25 | Add support for `gradesReleased` property of LineItem<br>Add option to allow custom parameters to be passed via the message URL<br>Minor bug fixes |

@@ -82,6 +82,24 @@ $platform->save();
 
 This allows debug-level logging to be activated for specific platforms only.
 
+#### Custom parameters
+
+Custom parameters can be included within the body of a launch message.  A platform may allow these custom parameters to be specified at a system level (to be sent in every launch message to the tool), a context level (only sent in launch messages from the context), or a resource-link level (only sent for a single resource link).  Some platforms do not allow, or make it easy, for resource-link level custom parameters to be set, so a static `allowCustomQueryParameters` property of the `Tool` class can be enabled to allow the option of passing custom parameters via the query string of the message URL.  For example, when this property value is set to `true`, the `debug` parameter (see above) could be passed by adding a query parameter of `custom_debug=true` to the message URL; for example:
+
+```
+https://tool.com/lti?custom_debug=true
+```
+
+By default, the `allowCustomQueryParameters` property has a value of false and any custom parameters in the message URL are not treated as if they were included in the message body.  To enable this feature, just set the property to `true` before making any calls to the `handleRequest` method; for example:
+
+```
+use ceLTIc\LTI\Tool;
+
+Tool::$allowCustomQueryParameters = true;
+
+$tool->handleRequest();
+```
+
 ### The onLaunch method
 
 The `onLaunch` method may be used to:
