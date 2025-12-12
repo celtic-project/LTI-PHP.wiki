@@ -6,6 +6,7 @@ The class library provides support for the following services:
 * [[Course Groups|Course Groups service]]
 * [[Line Item|Line Item service]] (including sending and receiving outcomes using the Result and Score services)
 * [[Assessment Control|Assessment Control service]] (included in the Proctoring Services specification)
+* [[Link and Content|Link and Content service]]
 
 In order to submit a service request, the related object is required.  For example, the Outcomes service requires the related resource link instance.  If the service requests are to be made during a user's session, then retaining the primary key of the resource link (obtained from the `getRecordId()` method) in a session variable is recommended.  This would then allow the resource link instance to be opened as follows:
 
@@ -83,6 +84,7 @@ do {
 Requests are sent using an HTTP client.  The library includes two implementations of the `Http\ClientInterface`:
 * `CurlClient` - uses the Curl library
 * `StreamClient` - uses a file stream
+
 By default, Curl is used if it is available.  This can be overridden by setting the client; for example:
 
 ```
@@ -96,6 +98,13 @@ The Curl client has an option to override the default HTTP version; for example:
 ```
 Http\CurlClient::$httpVersion = CURL_HTTP_VERSION_1_1;
 ```
+
+If not already defined for an `HttpMessage` object, the `send` method will automatically add the following headers:
+
+* `User-Agent` - with a value of `LTI-PHP/{VERSION} (from ceLTIc Project)` (where `{VERSION}` is replaced with the version of the library); the value can be overridden by setting the `LTI\Util::$userAgentHeaderValue` property, for example:
+  * `LTI\Util::$userAgentHeaderValue = 'ceLTIc LTI library for PHP version {VERSION}';`
+* `Accept: */*`
+* `Content-Type: application/x-www-form-urlencoded; charset=UTF-8` - for all non-GET requests which include a non-empty body.
 
 ## LTI 1.3
 

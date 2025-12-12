@@ -432,3 +432,26 @@ $platform->save();
 ```
 
 Note that the default value of the `enableFrom` property is `null` which means that access is available immediately.  A `null` value for the `enableUntil` property means that access does not automatically expire (this is also the default).
+
+## Encrypting shared secrets
+
+In versions of LTI prior to 1.3, messages and service requests were signed using a shared secret known only to the two parties (platform and tool).  By default, these shared secrets are stored in the database as plain text.  However, by defining an encryption key, the values will be encrypted before being stored, and decrypted whenever they are retrieved.  The `Util::encrypt` and `Util::decrypt` methods in conjunction with the `Util::$encryptionKey` property are used to achieve this.  The implementation uses the `aes-256-gcm` cryptography algorithm.  If the `OpenSSL` functions or the algorithm are not supported by the PHP installation being used, then no encryption will occur, and values will just be stored as plain text.  The `Util::canEncrypt` method can be used to confirm whether the conditions needed for encryption are satisified for the current application.
+
+Advice from a cryptography expert is recommended when generating an encryption key.  A key length of at least 32 bytes is recommended.  A base64 encoded version of the encryption key can be used as a more convenient way of configuring an application; the value being base64 decoded when initialising the `Util::$encryptionKey` property.  For example,
+
+```
+// Define a cryptographically strong key
+$rawEncrypytionKey = '???';
+
+// A base64 encode value is more easily stored without the risk of being corrupted by the inclusion of non-printable characters
+$base64EncryptionKey = base64_encode($rawEncrypytionKey);
+
+$encryptionKey = base64_decode($base64EncryptionKey, true);
+if (!empty($encryptionKey)) {
+  Util::$encryptionKey = $encryptionKey;
+}
+```
+
+Shared secret values are only encrypted when a platform or tool record is saved (using the `save` method defined for these objects).  Any shared secrets which remain as plain text will continue to be retrieved unchanged.  The default database structure defined for the library uses a field length of 1024 characters for shared secrets.  When using a bespoke data connector which has a different field size, change the value of the `DataConnector::$maximumSecretLength` property accordingly; use a value of 0 when there is no limit to the field size.
+
+**It is important not to change the encryption key value once a shared secret has been encrypted and stored, otherwise retrieving these values will fail.**  To revert to an unencrypted value, the `DataConnector::$maximumSecretLength` property can be set to `1` which will cause all subsequent saves to use plain text for the shared secret values.

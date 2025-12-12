@@ -52,7 +52,7 @@ The `handleRequest` method checks the authenticity of the incoming request.  For
 
 For requests using LTI 1.3 a request is automatically sent to the platform's Authentication URL with JWT returned being verified using the platform's public key (either as recorded in the database or as retrieved from the JSON Web Key URL) and the current time.
 
-Only if the request passes all the checks is the `onLaunch` method called (see below).  The process also captures various standard launch parameters to allow access to services.  By default, some leniency against the LTI specification is permitted; for example, some checks are case insensitive with parameters being returned in the correct case.  **If strict adherence to the LTI specification is required** then the leniency which is applied by default can be disabled by setting the `Utuil::$strictMode` parameter to `true`:
+Only if the request passes all the checks is the `onLaunch` method called (see below).  The process also captures various standard launch parameters to allow access to services.  By default, some leniency against the LTI specification is permitted; for example, some checks are case insensitive with parameters being returned in the correct case.  **If strict adherence to the LTI specification is required** then the leniency which is applied by default can be disabled by setting the `Util::$strictMode` parameter to `true`:
 
 ```
 use ceLTIc\LTI\Util;
@@ -82,7 +82,38 @@ $platform->save();
 
 This allows debug-level logging to be activated for specific platforms only.
 
-#### Custom parameters
+### Calls to `exit` statement
+
+Handling an incoming request may involve sending redirects or auto-submitting forms to the user's browser.  After these are sent the library will call the PHP `exit` statement to avoid any further code from being executed.  In cases where some housekeeping code needs to be run before the script is terminated, then an `onExitExceptionClass` can be specified.  When this class has been set, then an exception of this type will be thrown instead of calling the `exit` statement.  Code within the `catch` clause can be used to run any code needed to tidy up before then calling the `exit` statement to terminate the script.  For example:
+
+```
+$tool->onExitExceptionClass = '\\Exception';
+try {
+  $tool->handleRequest();
+} catch (\Exception $e) {
+  if ($tool->ok) {
+    // additional code for a successful message (e.g. commit a database transaction)
+  } else {
+    // additional code for an unsuccessful message (e.g. rollback a database transaction)
+  }
+  exit;
+}
+```
+
+The `onExitExceptionClass` property can be set for both `Tool` and `Platform` objects.  It is used for the following actions:
+
+* Tool:
+  * Set test cookie
+  * Browser storage check
+  * Send request to a platform's authentication URL in response to an initiate login request
+  * Redirect after processing a message
+  * Return HTML after processing a message
+  * Return selected content item(s)
+* Platform:
+  * handling authentication requests
+  * sending access tokens
+
+### Custom parameters
 
 Custom parameters can be included within the body of a launch message.  A platform may allow these custom parameters to be specified at a system level (to be sent in every launch message to the tool), a context level (only sent in launch messages from the context), or a resource-link level (only sent for a single resource link).  Some platforms do not allow, or make it easy, for resource-link level custom parameters to be set, so a static `allowCustomQueryParameters` property of the `Tool` class can be enabled to allow the option of passing custom parameters via the query string of the message URL.  For example, when this property value is set to `true`, the `debug` parameter (see above) could be passed by adding a query parameter of `custom_debug=true` to the message URL; for example:
 
@@ -278,7 +309,7 @@ Since the consumer key and shared secret are not required if only LTI 1.3 is bei
 $tool->platform = LTI\Platform::fromPlatformId($platformId, $clientId, $deploymentId, $dataConnector);
 ```
 
-If the communication is being made during a session initiated by a message received from a platform, then an alternative solutuon would be to retain the ID of the platform in the user session as part of the processing of the message (see above); for example:
+If the communication is being made during a session initiated by a message received from a platform, then an alternative solution would be to retain the ID of the platform in the user session as part of the processing of the message (see above); for example:
 
 ```
 ...
