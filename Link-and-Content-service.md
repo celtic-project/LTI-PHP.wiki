@@ -62,11 +62,7 @@ $ok = $context->createContentItem($contentItem);
 ### Update an item
 
 ```
-use ceLTIc\LTI\ContentItem\ContentItem;
-
-$item = $contentItem->getItem();
-$item->title = 'A new title';
-$linkContentService->saveContentItem($contentItem);
+$ok = $contentItem->save($platform);
 ```
 
 ### Delete an item

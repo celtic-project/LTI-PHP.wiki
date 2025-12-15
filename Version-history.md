@@ -50,3 +50,4 @@ This library is based on the [PHP LTI Tool Provider classes](http://www.spvsoftw
 | 5.1.4 | 16-Nov-24 | Allow iss parameter to be included in LTI messages<br>Minor bug fixes |
 | 5.2.0 | 24-Apr-25 | Add support for `gradesReleased` property of LineItem<br>Add option to allow custom parameters to be passed via the message URL<br>Minor bug fixes |
 | 5.3.0 | 12-Dec-25 | Add support for logger clients<br>Add `sendAccessToken` and `verifyAuthorization` methods to `Platform` class<br>Add support for *Caliper Analytics Connector* and *Link and Content* services<br>Add support for signing using Elliptic Curve Digital Signature Algorithms<br>Add support for version 4 of Web Token JWT Framework library<br>Add option to throw an exception in place of `exit` statements when handling LTI messages<br>Add option to store encrypted shared secret values<br>Add `User-Agent` header to HTTP requests |
+| 5.3.1 | 15-Dec-25 | Update Link and Content service |
