@@ -12,10 +12,10 @@ The library can be installed by including it in your `composer.json` file; for e
 
 ```
 "require": {
-  "php": ">=8.3",
-  "celtic/lti": "^5.3",
-  "web-token/jwt-framework": "^3.4|^4.1",
-  "symfony/clock": "^7.0|^8.0"
+  "php": ">=8.4",
+  "celtic/lti": "^5.4.0",
+  "web-token/jwt-framework": "^4.1.0",
+  "symfony/clock": "^8.1"
 }
 ```
 
