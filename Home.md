@@ -4,7 +4,7 @@
 * [[Installation]]
     * PHP source files
     * Database tables
-    * Updating from version 3
+    * Migrating from earlier versions
 * [[Usage]]
     * [[Messages]]
     * Services:
