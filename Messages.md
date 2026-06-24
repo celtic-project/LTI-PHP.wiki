@@ -84,7 +84,7 @@ This allows debug-level logging to be activated for specific platforms only.
 
 ### Calls to `exit` statement
 
-Handling an incoming request may involve sending redirects or auto-submitting forms to the user's browser.  After these are sent the library will call the PHP `exit` statement to avoid any further code from being executed.  In cases where some housekeeping code needs to be run before the script is terminated, then an `onExitExceptionClass` can be specified.  When this class has been set, then an exception of this type will be thrown instead of calling the `exit` statement.  Code within the `catch` clause can be used to run any code needed to tidy up before then calling the `exit` statement to terminate the script.  For example:
+Handling an incoming request may involve sending redirects or auto-submitting forms to the user's browser.  After these are sent the library will call the PHP `exit` statement to avoid any further code from being executed.  In cases where some housekeeping code needs to be run before the script is terminated, then an `onExitExceptionClass` can be specified.  When this class has been set, then an exception of this type will be thrown instead of calling the `exit` statement.  Code within the `catch` clause can be used to run any code needed to tidy up before then calling the `exit` statement to terminate the script.  From version 5.4, this code should also include executing any redirect or sending output to the response.  For example:
 
 ```
 $tool->onExitExceptionClass = '\\Exception';
@@ -95,6 +95,46 @@ try {
     // additional code for a successful message (e.g. commit a database transaction)
   } else {
     // additional code for an unsuccessful message (e.g. rollback a database transaction)
+  }
+  $redirectUrl = $tool->getRedirectUrl();
+  if (!empty($redirectUrl)) {
+    header("Location: {$redirectUrl}");
+  } else {
+    http_response_code($e->getCode());
+    if (!empty($tool->getOutput())) {
+      echo $tool->getOutput();
+    }
+  }
+  exit;
+}
+```
+
+By way of a further example, when using the Laravel framework, the above example might be coded as follows:
+
+```
+$tool->onExitExceptionClass = '\\Exception';
+try {
+  $tool->handleRequest();
+  return response('');
+} catch (\Exception $e) {
+  if ($tool->ok) {
+    // additional code for a successful message (e.g. commit a database transaction)
+  } else {
+    // additional code for an unsuccessful message (e.g. rollback a database transaction)
+  }
+  if ($e->getCode() < 400) {
+    $redirectUrl = $tool->getRedirectUrl();
+    if (!empty($redirectUrl)) {
+      if (str_contains($redirectUrl, '://')) {
+        return redirect()->away($redirectUrl);
+      } else {
+        return redirect($redirectUrl);
+      }
+    } elseif (!empty($tool->getOutput())) {
+      return response($tool->getOutput());
+    }
+  } else {
+    abort($e->getCode(), $e->getMessage());
   }
   exit;
 }
@@ -315,7 +355,8 @@ If the communication is being made during a session initiated by a message recei
 ...
   function onLaunch() {
     ...
-    $_SESSION['platform_pk'] = $this->platform->getRecordId();
+    $session = Session::getSessionClient();
+    $session->put('platform_pk', $this->platform->getRecordId());
     ...
   }
 ...

@@ -15,7 +15,7 @@ The handling of LTI [[messages|Messages]] and [[service requests|Services]] are 
 
 This page describes the usage of version 4+ of the library; **follow this link for details relating to [[version 3|Usage version 3]]**.
 
-Please refer to the [class definition documentation](http://www.spvsoftwareproducts.com/php/lti/docs) for details of the classes defined in this library (or see for [version 4](http://www.spvsoftwareproducts.com/php/lti/v4/docs)).  The [sample Rating application](https://github.com/celtic-project/Rating-PHP) provides a working example of the usage of this library.
+Please refer to the [class definition documentation](http://www.spvsoftwareproducts.com/php/lti/docs) for details of the classes defined in this library (or see here for [version 5.3](http://www.spvsoftwareproducts.com/php/lti/v5.3/docs) or [version 4](http://www.spvsoftwareproducts.com/php/lti/v4/docs)).  The [sample Rating application](https://github.com/celtic-project/Rating-PHP) provides a working example of the usage of this library.
 
 ## Specifying a data connector
 
@@ -455,3 +455,17 @@ if (!empty($encryptionKey)) {
 Shared secret values are only encrypted when a platform or tool record is saved (using the `save` method defined for these objects).  Any shared secrets which remain as plain text will continue to be retrieved unchanged.  The default database structure defined for the library uses a field length of 1024 characters for shared secrets.  When using a bespoke data connector which has a different field size, change the value of the `DataConnector::$maximumSecretLength` property accordingly; use a value of 0 when there is no limit to the field size.
 
 **It is important not to change the encryption key value once a shared secret has been encrypted and stored, otherwise retrieving these values will fail.**  To revert to an unencrypted value, the `DataConnector::$maximumSecretLength` property can be set to `1` which will cause all subsequent saves to use plain text for the shared secret values.
+
+## PHP frameworks
+
+The library includes support for the Laravel framework and others can be added in a similar manner.  For this purpose, the library includes clients to represent user sessions and cookies.  By default clients using the standard PHP superglobals of `$_SESSION` and `$_COOKIE` will be used, but these can be overridden by selecting the Laravel alternatives, or by defining custom versions.  For example, a Laravel application should include the following initialisation code:
+
+```
+use ceLTIc\LTI\Session;
+use ceLTIc\LTI\Cookie;
+
+Session\Session::setSessionClient(new Session\LaravelSessionClient());
+Cookie\Cookie::setCookieClient(new Cookie\LaravelCookieClient());
+```
+
+The default behaviour of the library when handing an incoming request is either to return content or perform a redirect.  The mechanism for doing so can be overridden by setting the `onExitExceptionClass` property of the platform or tool; see the [[Messages|Messages]] page for more details or the [[using Laravel|Usage with Laravel framework]] section for a more detailed example.

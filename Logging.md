@@ -67,4 +67,13 @@ Util::setLoggerClient($loggerClient);
 
 An `ip` property of the logger context is available for inclusion in the formatting of a log entry (as in the above example); it is set to the IP address of the user.
 
+For applications using the Laravel framework, the log messages can be sent to the Laravel log file:
+
+```
+use Illuminate\Support\Facades\Log;
+use ceLTIc\LTI\Util;
+...
+Util::setloggerClient(Log::getLogger());
+```
+
 (See the documentation for the logging client being used for further information.)
