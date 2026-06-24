@@ -260,6 +260,10 @@ ALTER TABLE lti2_tool
   ADD UNIQUE INDEX lti2_tool_initiate_login_url_UNIQUE (initiate_login_url ASC);
 ```
 
+## Migrating to version 5.4
+
+Version 5.4 removes features deprecated in earlier versions.  See the [[Updating]] page for full details.
+
 ## Migrating from version 4 to version 5
 
 Version 5 is an updated for PHP 8.1+ and requires some code changes where new PHP features have been utilised (e.g. Enumerations).  See the [[Updating]] page for full details.
