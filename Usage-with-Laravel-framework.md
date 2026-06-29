@@ -109,9 +109,11 @@ class LtiController extends Controller
         $redirectUrl = $tool->getRedirectUrl();
         $output = $tool->getOutput();
         if (!empty($redirectUrl)) {
-          if (str_contains($redirectUrl, '://')) {
+          if (str_contains($redirectUrl, '://')) {  // Redirect to URL
             return redirect()->away($redirectUrl);
-          } else {
+          } elseif (!str_starts_with($redirectUrl, '/')) {  // Redirect to named route
+            return redirect()->route($redirectUrl);
+          } else {  // Redirect to path
             return redirect($redirectUrl);
           }
         } elseif (!empty($output)) {
@@ -181,7 +183,7 @@ class Tool extends LTI\Tool
     $session = Session::getSessionClient();  // Save any required data from the incoming message for later use
     $session->setItem('authenticated', true);
     $session->setItem('resource_link_id', $this->resourceLink->getRecordId());
-    $this->redirectUrl = '/tool_main';  // Set the redirection to the main application page
+    $this->redirectUrl = '/tool-main';  // Set the redirection to the main application page
   }
 
 }
