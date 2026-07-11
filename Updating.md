@@ -9,6 +9,7 @@ Version 5.4 adds improved support for PHP frameworks by including interfaces for
   * `Util::log()`: use `Util::logMessage()` instead.
 * When the `onExitExceptionClass` is set for a `Tool` or `Platform` instance, the library will no longer send the response output or set up a redirect; this must be handled by the application when catching the exception which is raised.  The `getRedirectUrl()` and `getOutput()` methods have been added to enable this.
 * The `Util::sendResponse()` method now ends with the PHP `exit` statement (if an exception has not been raised).
+* Return data type of `OAuthDataStore->new_request_token()` and `OAuthDataStore->new_access_token()` methods changed to `OAuthToken` (or null).
 
 For an example of how to handle requests when the `onExitExceptionClass` is set, see the [[Laravel usage|Usage with Laravel framework]] page.
 

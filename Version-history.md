@@ -54,3 +54,4 @@ This library is based on the [PHP LTI Tool Provider classes](http://www.spvsoftw
 | 5.3.2 | 4-Mar-26 | Set username property in Membership/NRPS service<br>Update firebase/php-jwt dependency to version 7<br>Bug fixes and code improvements<br> |
 | 5.3.3 | 15-Jun-26 | Content\Item::toJsonObject method changed from protected to public<br>ContentItem\ContentItem::setItem method added<br>Miscellaneous bug fixes |
 | 5.4.0 | 24-Jun-26 | Removed deprecated features - see [[Updating]] page for backward incompatible changes<br>Improved support of PHP frameworks with Session and Cookie interfaces |
+| 5.4.1 | 11-Jul-26 | Default value option added to `getItem` method for session data interfaces<br>Updated data types for token methods in `OAuthDataStore` class<br>Added support for non-JSON services |
