@@ -56,3 +56,4 @@ This library is based on the [PHP LTI Tool Provider classes](http://www.spvsoftw
 | 5.4.0 | 24-Jun-26 | Removed deprecated features - see [[Updating]] page for backward incompatible changes<br>Improved support of PHP frameworks with Session and Cookie interfaces |
 | 5.4.1 | 11-Jul-26 | Default value option added to `getItem` method for session data interfaces<br>Updated data types for token methods in `OAuthDataStore` class<br>Added support for non-JSON services |
 | 5.4.2 | 16-Jul-26 | `HTTPMessage::getMessages()` method added to provide access to messages sent<br>Miscellaneous bug fixes |
+| 5.4.3 | 17-Aug-26 | Bug fixes |
