@@ -436,7 +436,7 @@ $tool = new Tool($dataConnector);
 $tool->setKey($consumerKey);
 $tool->secret = $sharedSecret;
 $tool->messageUrl = 'https://tool.com/lti';
-$tool->inititiateLoginUrl = 'https://tool.com/oidc';
+$tool->initiateLoginUrl = 'https://tool.com/oidc';
 $tool->rsaKey = $toolPublicKey;  // Or set a JKWS endpoint
 $tool->jku = 'https://tool.com/jwks';
 $tool->save();
