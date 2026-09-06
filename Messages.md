@@ -531,6 +531,12 @@ protected function onAuthenticate()
 
 Note that the `onInitiateLogin` method allows the values of the message URL, login hint and LTI message hint parameters to be overridden if required.
 
+An initiate login request is sent using the POST method by default; this can be changed to use GET as follows:
+
+```
+Platform::$initiateLoginUsingGet = true;
+```
+
 ### Receiving messages
 
 When a platform received a message from a tool, such as in the completion of a deep linking (content-item) workflow, it must verify its authenticity by checking the signature.  This will automatically use the consumer key and shared secret or, for LTI 1.3 connections, the tool's public key (or JWKS endpoint).
