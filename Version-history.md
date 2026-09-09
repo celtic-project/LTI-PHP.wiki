@@ -58,3 +58,4 @@ This library is based on the [PHP LTI Tool Provider classes](http://www.spvsoftw
 | 5.4.2 | 16-Jul-26 | `HTTPMessage::getMessages()` method added to provide access to messages sent<br>Miscellaneous bug fixes |
 | 5.4.3 | 17-Aug-26 | Bug fixes |
 | 5.4.4 | 7-Sep-26 | Fix issues with blocked cookies<br>Add Canvas extension of submission date in Outcomes service<br>Update `DataConnector` class to save JWKS endpoint for tool<br>Allow `Util::sendForm` to use GET method<br>Add option for sending Initiate Login requests using GET<br>Improve reporting of authentication request errors |
+| 5.4.5 | 9-Sep-26 | Fix session opening issues<br>Enhance security with check of user agent header |
