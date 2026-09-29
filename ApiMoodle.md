@@ -46,16 +46,16 @@ and access token will be different for each.
 
 The API hook uses the [Moodle web services](https://docs.moodle.org/en/Using_web_services) which are documented on the Moodle site and within Moodle on the page at `Site administration / Plugins / Web services`.  The Moodle instance must be configured to authorise the access from the tool.  This involves the following steps:
 
-1. Enable web services (see ` Site administration / Advanced features`)
-1. Enable the REST protocol (see ` Site administration / Plugins / Web services / Manage protocols`)
-1. Create a user (e.g. named `My LTI Tool Service`) (see ` Site administration | Users | Accounts`)
-1. Create a role (e.g. named `My LTI Tool` and assign it to the user (see below) (see ` Site administration | Users | Permissions | Define roles`)
-1. Add an external service (e.g. named `My LTI Tool web service` with a short name of `myltitool`) (see ` Site administration | Plugins | Web services`)
+1. Enable web services (see `Site administration / Advanced features`)
+1. Enable the REST protocol (see `Site administration / Server / Web services / Manage protocols`)
+1. Create a user (see `Site administration | Users | Accounts`)
+1. Create a role (see below) and assign it to the user created above (see `Site administration | Users | Permissions | Define roles`)
+1. Add an external service (see `Site administration | Server | Web services`)
    * add functions to the service (see below)
-   * add the `My LTI Tool` user as an authorised user of the service
-1. Create an access token for the `My LTI Tool` user (an IP restriction can also be added here if desired) (see `Site administration | Plugins | Web services | Manage tokens`)
+   * add the user created above as an authorised user of the service
+1. Create an access token for the user created above (an IP restriction can also be added here if desired) (see `Site administration | Server | Web services | Manage tokens`)
 
-The role assigned to the `My LTI Tool` user must have the following capabilities:
+The role created above must have the following capabilities:
 
 * `moodle/course:enrolreview`
 * `moodle/course:managegroups`
@@ -69,9 +69,9 @@ The role assigned to the `My LTI Tool` user must have the following capabilities
 * `moodle/site:accessallgroups`
 * `moodle/site:viewfullnames`
 
-This will mean that the access token generated can access all courses in the Moodle instance.  If it is preferred to limit this, then do **not** assign the `moodle/course:view` capability to the `My LTI Tool` user, but enrol them in each course for which you wish to give tool access.
+This will mean that the access token generated can access all courses in the Moodle instance.  If it is preferred to limit this, then do **not** assign the `moodle/course:view` capability to the created user, but enrol them in each course for which you wish to give tool access.
 
-The `My LTI Tool` external service must have the `Enabled` and `Authorised users only` boxes checked and have the
+The created external service must have the `Enabled` and `Authorised users only` boxes checked and have the
 following functions added:
 
 * core_enrol_get_enrolled_users

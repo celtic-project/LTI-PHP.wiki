@@ -300,7 +300,13 @@ Util::$strictMode = true;
 
 ### Third-party cookies
 
-Browsers are tightening their security rules over allowing third-party cookies.  The library includes code which attempts to identify when a tool's cookies are being blocked and, when they are, an attempt is made to open the tool in a new window.  This process may involve forcing the PHP session ID to revert to its original value (when the first attempt to process a message was made).  When this occurs the `onResetSessionId` method is called in case the tool has any additional changes which need to be made at such a time (for example, if it has implemented a custom session handler).
+Browsers are tightening their security rules over allowing third-party cookies.  The library includes code which attempts to identify when a tool's cookies are being blocked and, when they are, an attempt is made to open the tool in a new window.  This process may involve cause a new PHP session to be initiated.  When this occurs the `onMigrateSession` method is called in case the tool has any session values which need to be transferred to the new session.  For example, to retain a session variable named `keep1`, element `thisone` of an array variable named `keep2`, and elements `first` and `second` of an array variable named `keep3` override the `onMigrateSession` method as follows:
+
+```
+function onMigrateSession($session, $id, $elements = []): void {
+  parent::onMigrateSession($session, $id, array_merge($elements, ['keep1', 'keep2' => 'thisone', 'keep3' => ['first', 'second']]));
+}
+```
 
 Note that the third-party cookie check is only made when a relaunch is requested (LTI 1.0.1/1.1.2) or with LTI 1.3 messages; it will not be made during a standard OAuth-signed message.  The check can be disabled via a parameter to the `handleRequest` method:
 
