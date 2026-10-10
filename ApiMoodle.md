@@ -49,7 +49,7 @@ The API hook uses the [Moodle web services](https://docs.moodle.org/en/Using_web
 1. Enable web services (see `Site administration / Advanced features`)
 1. Enable the REST protocol (see `Site administration / Server / Web services / Manage protocols`)
 1. Create a user (see `Site administration | Users | Accounts`)
-1. Create a role (see below) and assign it to the user created above (see `Site administration | Users | Permissions | Define roles`)
+1. Create a system role (see below) and assign it to the user created above (see `Site administration | Users | Permissions | Define roles`)
 1. Add an external service (see `Site administration | Server | Web services`)
    * add functions to the service (see below)
    * add the user created above as an authorised user of the service
